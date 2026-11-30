@@ -342,13 +342,31 @@ const hokaExamples = [
   }
 ];
 
+type PlacementExample = {
+  id: string; file: string; title: string; detail: string;
+  width: number; height: number; format: string; portrait?: boolean;
+};
+
+function coreExamples(items: PlacementExample[]): PlacementExample[] {
+  const formats = [
+    { matches: /(?:social|instagram)$/, title: 'Instagram ad', format: 'Paid social / Instagram', detail: 'Campaign photography adapted for an Instagram ad with a focused message and a clear next step.' },
+    { matches: /(?:product|product-page)$/, title: 'Product page', format: 'E-commerce / Product detail', detail: 'Product photography shown alongside product information and a clear purchase area.' },
+    { matches: /sidebar$/, title: 'Display / retargeting ad', format: 'Display / Retargeting concept', detail: 'A compact display ad pairs the product photograph with a headline and a call to action.' },
+  ];
+  return formats.map(({ matches, ...labels }) => {
+    const example = items.find(item => matches.test(item.id));
+    if (!example) throw new Error(`Missing placement: ${labels.title}`);
+    return { ...example, ...labels };
+  });
+}
+
 export const campaigns = [
   { id: 'trace', brand: 'Trace', product: 'Magnesium Glycinate', href: '/work/trace-magnesium-glycinate', examples },
   { id: 'neuro', brand: 'Neuro', product: 'Sleep & Recharge', href: '/work/neuro-sleep-recharge', examples: neuroExamples },
   { id: 'seed', brand: 'Seed', product: 'PM-02™ Sleep + Restore', href: '/work/seed-pm02-sleep-restore', examples: seedExamples },
   { id: 'mt-angel', brand: 'Mt. Angel', product: 'Joint Solution', href: '/work/mt-angel-joint-solution', examples: mtAngelExamples },
   { id: 'hoka', brand: 'HOKA', product: 'ORA Recovery Slide', href: '/work/hoka-ora-recovery-slides', examples: hokaExamples },
-];
+].map(campaign => ({ ...campaign, examples: coreExamples(campaign.examples) }));
 
 export default function Placements() {
   return <div className="placements-page">

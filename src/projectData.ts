@@ -351,9 +351,9 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Upright hero · Extreme macro · Macro · Messaging macro · Tilted hero',
+    deliverables: 'Extreme macro · Messaging macro · Tilted hero',
     cover: neuroSleepImages[1],
-    gallery: neuroSleepImages,
+    gallery: [neuroSleepImages[1], neuroSleepImages[3], neuroSleepImages[4]],
   },
   {
     slug: 'seed-pm02-sleep-restore',
