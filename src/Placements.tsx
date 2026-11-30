@@ -156,9 +156,9 @@ const neuroExamples = [
   },
   {
     "id": "neuro-product",
-    "file": "neuro-product-premium-v4-concept",
+    "file": "neuro-product-campaign-v5-concept",
     "title": "Product page",
-    "detail": "A single product photograph anchors the product page.",
+    "detail": "The tilted hero leads, with the upper packaging macro and bottom label macro as the two supporting photographs.",
     "width": 1600,
     "height": 1093,
     "format": "E-commerce / Desktop",
@@ -206,9 +206,9 @@ const neuroExamples = [
   },
   {
     "id": "neuro-sidebar",
-    "file": "neuro-sidebar-premium-v4-concept",
+    "file": "neuro-sidebar-campaign-v5-concept",
     "title": "Website sidebar ad",
-    "detail": "The extreme macro anchors a vertical display ad.",
+    "detail": "The tilted hero anchors a vertical display ad.",
     "width": 1000,
     "height": 1000,
     "format": "Display / Vertical",
