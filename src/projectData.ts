@@ -324,9 +324,9 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: 'hoka',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Extreme macro · Front hero · Top macro · Back heel macro · Top hero · Opposite-side hero',
+    deliverables: 'Front hero · Top-down hero · Front macro',
     cover: hokaOra.hero,
-    gallery: [hokaOra.extreme, hokaOra.hero, hokaOra.top, hokaOra.heel, hokaOra.topHero, hokaOra.backHero],
+    gallery: [hokaOra.hero, hokaOra.topHero, hokaOra.extreme],
   },
   {
     slug: 'xbox-elite-controller',

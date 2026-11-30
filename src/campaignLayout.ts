@@ -5,9 +5,6 @@ export function campaignShowcaseImages(project: Project): PortfolioImage[] {
   if (project.slug === 'playstation-5') {
     return [images[2], images[3], images[5], images[1], images[4], images[0]];
   }
-  if (project.slug === 'hoka-ora-recovery-slides') {
-    return [images[1], images[2], images[3], images[0], images[4], images[5]];
-  }
   if (project.slug === 'trace-magnesium-glycinate' || project.slug === 'xbox-elite-controller') {
     const [signature, slight, macro, hero] = images;
     return [signature, slight, hero, macro].filter((image): image is PortfolioImage => Boolean(image));
