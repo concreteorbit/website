@@ -350,27 +350,31 @@ type PlacementExample = {
 
 const hermesExamples: PlacementExample[] = [{
   id: 'hermes-instagram',
-  file: 'hermes-instagram-macro-v1-concept',
+  file: 'hermes-instagram-macro-v2-sharp-concept',
   title: 'Instagram ad',
   detail: 'The bracelet macro fills the Instagram ad frame, focusing on the H clasp and patterned finish.',
-  width: 540,
-  height: 1040,
+  width: 1620,
+  height: 3120,
   format: 'Paid social / Instagram',
   portrait: true,
 }, {
   id: 'hermes-product-page',
-  file: 'hermes-product-hero-v1-concept',
+  file: 'hermes-product-macro-v1-concept',
   title: 'Product page',
-  detail: 'One continuous black product page with white typography. Explore hero, macro and slight macro versions.',
+  detail: 'The bracelet macro leads one continuous black product page with white typography and a clear purchase area.',
   width: 1600,
   height: 1563,
   format: 'E-commerce / Product detail',
   portrait: false,
-  variants: [
-    { label: 'Hero', file: 'hermes-product-hero-v1-concept', width: 1600, height: 1563 },
-    { label: 'Macro', file: 'hermes-product-macro-v1-concept', width: 1600, height: 1563 },
-    { label: 'Slight macro', file: 'hermes-product-slight-macro-v1-concept', width: 1600, height: 1563 },
-  ],
+}, {
+  id: 'hermes-sidebar',
+  file: 'hermes-sidebar-macro-v1-concept',
+  title: 'Display / retargeting ad',
+  detail: 'Bold white Hermès lettering sits above the bracelet macro, with a focused shop call to action below.',
+  width: 1200,
+  height: 2200,
+  format: 'Display / Retargeting concept',
+  portrait: true,
 }];
 
 function coreExamples(items: PlacementExample[]): PlacementExample[] {
