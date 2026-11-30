@@ -61,44 +61,6 @@ const hokaOra = {
   backHero: {src: '/images/projects/hoka-locked-back-hero-2560.webp', srcSet: '/images/projects/hoka-locked-back-hero-800.webp 800w, /images/projects/hoka-locked-back-hero-1200.webp 1200w, /images/projects/hoka-locked-back-hero-1920.webp 1920w, /images/projects/hoka-locked-back-hero-2560.webp 2560w', width: 2560, height: 1440, alt: 'Opposite-side hero of the HOKA ORA Recovery Slide.'},
 };
 
-const harrysTamingImages: PortfolioImage[] = [
-  {
-    "src": "/images/projects/harrys-final-top-macro-1376.webp",
-    "srcSet": "/images/projects/harrys-final-top-macro-480.webp 480w, /images/projects/harrys-final-top-macro-800.webp 800w, /images/projects/harrys-final-top-macro-1200.webp 1200w, /images/projects/harrys-final-top-macro-1376.webp 1376w",
-    "width": 1376,
-    "height": 768,
-    "alt": "Close view of the Harry’s wordmark, Taming Cream name and sealed tube edge."
-  },
-  {
-    "src": "/images/projects/harrys-final-tilted-hero-1143.webp",
-    "srcSet": "/images/projects/harrys-final-tilted-hero-480.webp 480w, /images/projects/harrys-final-tilted-hero-800.webp 800w, /images/projects/harrys-final-tilted-hero-1143.webp 1143w",
-    "width": 1143,
-    "height": 638,
-    "alt": "Harry’s Taming Cream tilted against black in blue light."
-  },
-  {
-    "src": "/images/projects/harrys-final-slight-macro-1376.webp",
-    "srcSet": "/images/projects/harrys-final-slight-macro-480.webp 480w, /images/projects/harrys-final-slight-macro-800.webp 800w, /images/projects/harrys-final-slight-macro-1200.webp 1200w, /images/projects/harrys-final-slight-macro-1376.webp 1376w",
-    "width": 1376,
-    "height": 768,
-    "alt": "Angled detail of the Harry’s label and navy tube."
-  },
-  {
-    "src": "/images/projects/harrys-final-extreme-macro-1679.webp",
-    "srcSet": "/images/projects/harrys-final-extreme-macro-480.webp 480w, /images/projects/harrys-final-extreme-macro-800.webp 800w, /images/projects/harrys-final-extreme-macro-1200.webp 1200w, /images/projects/harrys-final-extreme-macro-1679.webp 1679w",
-    "width": 1679,
-    "height": 937,
-    "alt": "Extreme macro of Harry’s packaging texture and printed details."
-  },
-  {
-    "src": "/images/projects/harrys-final-side-macro-1376.webp",
-    "srcSet": "/images/projects/harrys-final-side-macro-480.webp 480w, /images/projects/harrys-final-side-macro-800.webp 800w, /images/projects/harrys-final-side-macro-1200.webp 1200w, /images/projects/harrys-final-side-macro-1376.webp 1376w",
-    "width": 1376,
-    "height": 768,
-    "alt": "Side detail of the cap and navy packaging."
-  }
-];
-
 const ps5Images: PortfolioImage[] = [
   {
     "src": "/images/projects/ps5-controller-buttons-macro-3840.webp",
@@ -141,52 +103,6 @@ const ps5Images: PortfolioImage[] = [
     "width": 3840,
     "height": 2160,
     "alt": "Close view of the DualSense rear triggers, molded shapes and fine material texture."
-  }
-];
-
-const mtAngelLead: PortfolioImage = {
-  "src": "/images/projects/mt-angel-approved-macro-2560.webp",
-  "srcSet": "/images/projects/mt-angel-approved-macro-480.webp 480w, /images/projects/mt-angel-approved-macro-960.webp 960w, /images/projects/mt-angel-approved-macro-1600.webp 1600w, /images/projects/mt-angel-approved-macro-2560.webp 2560w",
-  "width": 2560,
-  "height": 1429,
-  "alt": "Angled macro of the Mt. Angel Joint Solution bottle, textured label and cap."
-};
-
-const mtAngelJointImages: PortfolioImage[] = [
-  {
-    "src": "/images/projects/mt-angel-joint-extreme-macro-2560.webp",
-    "srcSet": "/images/projects/mt-angel-joint-extreme-macro-480.webp 480w, /images/projects/mt-angel-joint-extreme-macro-960.webp 960w, /images/projects/mt-angel-joint-extreme-macro-1920.webp 1920w, /images/projects/mt-angel-joint-extreme-macro-2560.webp 2560w",
-    "width": 2560,
-    "height": 1429,
-    "alt": "Extreme macro of the Joint Solution label and printed ingredient details in cool directional light."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-slight-macro-2560.webp",
-    "srcSet": "/images/projects/mt-angel-joint-slight-macro-480.webp 480w, /images/projects/mt-angel-joint-slight-macro-960.webp 960w, /images/projects/mt-angel-joint-slight-macro-1920.webp 1920w, /images/projects/mt-angel-joint-slight-macro-2560.webp 2560w",
-    "width": 2560,
-    "height": 1684,
-    "alt": "Close view of the Mt. Angel Vitamins name, bottle neck and Joint Solution label."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-macro-2560.webp",
-    "srcSet": "/images/projects/mt-angel-joint-macro-480.webp 480w, /images/projects/mt-angel-joint-macro-960.webp 960w, /images/projects/mt-angel-joint-macro-1920.webp 1920w, /images/projects/mt-angel-joint-macro-2560.webp 2560w",
-    "width": 2560,
-    "height": 1429,
-    "alt": "Angled macro of the Joint Solution bottle, label texture and cap."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-upright-hero-2560.webp",
-    "srcSet": "/images/projects/mt-angel-joint-upright-hero-480.webp 480w, /images/projects/mt-angel-joint-upright-hero-960.webp 960w, /images/projects/mt-angel-joint-upright-hero-1920.webp 1920w, /images/projects/mt-angel-joint-upright-hero-2560.webp 2560w",
-    "width": 2560,
-    "height": 1623,
-    "alt": "Upright Mt. Angel Vitamins Joint Solution bottle outlined against black."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-tilted-hero-2560.webp",
-    "srcSet": "/images/projects/mt-angel-joint-tilted-hero-480.webp 480w, /images/projects/mt-angel-joint-tilted-hero-960.webp 960w, /images/projects/mt-angel-joint-tilted-hero-1920.webp 1920w, /images/projects/mt-angel-joint-tilted-hero-2560.webp 2560w",
-    "width": 2560,
-    "height": 1429,
-    "alt": "Tilted Joint Solution bottle with cool highlights and space around the product."
   }
 ];
 
@@ -391,17 +307,6 @@ export const projects: Project[] = [
     gallery: [seedMatchedMacro, seedTiltHero, seedPm02Images[3], seedPm02Images[5]],
   },
   {
-    slug: 'mt-angel-joint-solution',
-    name: 'MT. ANGEL',
-    brand: 'Joint Solution',
-    tone: 'slate',
-    socialHandle: '',
-    services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Macro · Upright hero · Extreme macro',
-    cover: mtAngelLead,
-    gallery: [mtAngelLead, mtAngelJointImages[3], mtAngelJointImages[0]],
-  },
-  {
     slug: 'playstation-5',
     name: 'PLAYSTATION 5',
     brand: 'Console + DualSense Controller',
@@ -411,17 +316,6 @@ export const projects: Project[] = [
     deliverables: 'Controller button macro · Console hero · Console logo macro · Console upper detail · Controller hero · Controller trigger macro',
     cover: ps5Images[2],
     gallery: ps5Images,
-  },
-  {
-    slug: 'harrys-taming-cream',
-    name: 'HARRY’S',
-    brand: 'Taming Cream',
-    tone: 'slate',
-    socialHandle: 'harrys',
-    services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Top macro · Tilted hero · Slight macro · Extreme macro · Side macro',
-    cover: harrysTamingImages[2],
-    gallery: harrysTamingImages,
   },
   {
     slug: 'hoka-ora-recovery-slides',

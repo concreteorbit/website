@@ -12,7 +12,6 @@ export function campaignShowcaseImages(project: Project): PortfolioImage[] {
     const [signature, slight, macro, hero] = images;
     return [signature, slight, hero, macro].filter((image): image is PortfolioImage => Boolean(image));
   }
-  if (project.slug === 'harrys-taming-cream') return [images[2], images[0], images[1], images[3], images[4]];
   return images;
 }
 

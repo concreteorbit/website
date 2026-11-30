@@ -123,11 +123,6 @@ const applicationSettings: Record<string, ApplicationSettings> = {
     adHeadline: 'Form. Control. Play.',
     socialCaption: 'Console and controller. One visual language.',
   },
-  'harrys-taming-cream': {
-    websiteHeadline: 'Texture, brought closer.',
-    adHeadline: 'A natural finish. A closer look.',
-    socialCaption: 'Form, texture and detail in deep navy.',
-  },
   'hoka-ora-recovery-slides': {
     websiteHeadline: 'Recovery, brought closer.',
     adHeadline: 'A closer look at recovery.',
@@ -152,10 +147,9 @@ function CampaignApplications({ project }: { project: Project }) {
   const extremeMacro = project.gallery[0];
   const isHoka = project.slug === 'hoka-ora-recovery-slides';
   const isXbox = project.slug === 'xbox-elite-controller';
-  const isHarrys = project.slug === 'harrys-taming-cream';
   const isPs5 = project.slug === 'playstation-5';
-  const socialImage = project.gallery[isPs5 ? 4 : isXbox ? 3 : (isHoka || isHarrys) ? 2 : 1];
-  const copySpaceHero = isPs5 ? project.gallery[1] : isHarrys ? project.cover : project.gallery[isHoka ? 1 : 4];
+  const socialImage = project.gallery[isPs5 ? 4 : isXbox ? 3 : isHoka ? 2 : 1];
+  const copySpaceHero = isPs5 ? project.gallery[1] : project.gallery[isHoka ? 1 : 4];
   const titleId = `${project.slug}-applications-title`;
 
   return <section id="applications" className="campaign-applications" aria-labelledby={titleId}>
@@ -179,7 +173,7 @@ function CampaignApplications({ project }: { project: Project }) {
       <div className="application-label"><span>02</span><div><h3>Advertisement</h3><p>The product and message each have their own space.</p></div></div>
       <div className="advertisement-shell">
         <div className={`advertisement-concept advertisement-concept-${project.slug}`}>
-          <img src={copySpaceHero.src} srcSet={copySpaceHero.srcSet} sizes="90vw" alt={`${project.name} ${isPs5 ? 'console hero' : isHarrys ? 'tilted hero' : isHoka ? 'front hero' : 'copy-space hero'} shown as an advertisement.`} width={copySpaceHero.width} height={copySpaceHero.height} loading="lazy" decoding="async"/>
+          <img src={copySpaceHero.src} srcSet={copySpaceHero.srcSet} sizes="90vw" alt={`${project.name} ${isPs5 ? 'console hero' : isHoka ? 'front hero' : 'copy-space hero'} shown as an advertisement.`} width={copySpaceHero.width} height={copySpaceHero.height} loading="lazy" decoding="async"/>
           <div className="advertisement-copy"><span>{project.brand}</span><h4>{settings.adHeadline}</h4><span className="mock-button">VIEW THE PRODUCT</span></div>
         </div>
       </div>
@@ -241,7 +235,7 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  const hasStory = ['trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'mt-angel-joint-solution', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise'].includes(project.slug);
+  const hasStory = ['trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);

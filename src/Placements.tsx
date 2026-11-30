@@ -217,69 +217,6 @@ const neuroExamples = [
   }
 ];
 
-const mtAngelExamples = [
-  {
-    "id": "mt-angel-banner",
-    "file": "mt-angel-banner-wide-type-v2-concept",
-    "title": "Homepage banner",
-    "detail": "The close-up product macro pairs with white copy and a teal call to action.",
-    "width": 1600,
-    "height": 770,
-    "format": "Website / Desktop",
-    "portrait": false
-  },
-  {
-    "id": "mt-angel-product",
-    "file": "mt-angel-product-type-v2-concept",
-    "title": "Product page",
-    "detail": "An upright hero anchors the product page.",
-    "width": 1600,
-    "height": 1080,
-    "format": "E-commerce / Desktop",
-    "portrait": false
-  },
-  {
-    "id": "mt-angel-email",
-    "file": "mt-angel-email-type-v2-concept",
-    "title": "Email campaign",
-    "detail": "The product macro leads a branded email campaign.",
-    "width": 1000,
-    "height": 1256,
-    "format": "Email / Campaign",
-    "portrait": true
-  },
-  {
-    "id": "mt-angel-popup",
-    "file": "mt-angel-popup-type-v2-concept",
-    "title": "Website popup",
-    "detail": "A full-screen product photograph frames the website popup.",
-    "width": 1600,
-    "height": 900,
-    "format": "Website / Promotion",
-    "portrait": false
-  },
-  {
-    "id": "mt-angel-instagram",
-    "file": "mt-angel-instagram-macro-v4-concept",
-    "title": "Instagram ad",
-    "detail": "The approved angled macro leads the Instagram creative in a correctly proportioned phone.",
-    "width": 540,
-    "height": 1040,
-    "format": "Social / Mobile",
-    "portrait": true
-  },
-  {
-    "id": "mt-angel-sidebar",
-    "file": "mt-angel-sidebar-upright-v3-concept",
-    "title": "Website sidebar ad",
-    "detail": "The straight floating hero anchors the display ad.",
-    "width": 600,
-    "height": 1000,
-    "format": "Display / Vertical",
-    "portrait": true
-  }
-];
-
 const hokaExamples = [
   {
     "id": "hoka-banner",
@@ -423,7 +360,6 @@ export const campaigns = [
   { id: 'trace', brand: 'Trace', product: 'Magnesium Glycinate', href: '/work/trace-magnesium-glycinate', examples },
   { id: 'neuro', brand: 'Neuro', product: 'Sleep & Recharge', href: '/work/neuro-sleep-recharge', examples: neuroExamples },
   { id: 'seed', brand: 'Seed', product: 'PM-02™ Sleep + Restore', href: '/work/seed-pm02-sleep-restore', examples: seedExamples },
-  { id: 'mt-angel', brand: 'Mt. Angel', product: 'Joint Solution', href: '/work/mt-angel-joint-solution', examples: mtAngelExamples },
   { id: 'hoka', brand: 'HOKA', product: 'ORA Recovery Slide', href: '/work/hoka-ora-recovery-slides', examples: hokaExamples },
 ].map(campaign => ({ ...campaign, examples: coreExamples(campaign.examples) })).concat([
   { id: 'hermes', brand: 'Hermès', product: 'Click HH Bracelet', href: '/work/hermes-bracelet', examples: hermesExamples },
@@ -433,7 +369,7 @@ export const campaigns = [
 export default function Placements() {
   return <div className="placements-page">
     <h1 className="sr-only">Photography placements</h1>
-    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#mt-angel">Mt. Angel ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a></nav>
+    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a></nav>
     {campaigns.map(campaign => <section id={campaign.id} key={campaign.id} className="placements-campaign" aria-labelledby={`${campaign.id}-heading`}>
       <div className="placements-brand-row"><div><h2 id={`${campaign.id}-heading`}>{campaign.brand.toUpperCase()} / PLACEMENTS</h2><p>{campaign.product}</p></div><p className="placements-disclosure">Concept designs by Concrete Orbit. Illustrative uses, offers and pricing.</p></div>
       <nav className="placements-jump" aria-label={`${campaign.brand} placement formats`}>{campaign.examples.map((example, index) => <a key={example.id} href={`#${example.id}`}>{example.title}</a>)}</nav>
