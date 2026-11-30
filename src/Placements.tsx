@@ -343,6 +343,35 @@ const imaraisExamples: PlacementExample[] = [{
   portrait: true,
 }];
 
+const ps5Examples: PlacementExample[] = [{
+  id: 'ps5-instagram',
+  file: 'ps5-instagram-console-macro-v1-concept',
+  title: 'Instagram ad',
+  detail: 'The console macro fills a light-mode Instagram ad, with a blue shop call to action.',
+  width: 1620,
+  height: 3120,
+  format: 'Paid social / Instagram',
+  portrait: true,
+}, {
+  id: 'ps5-product-page',
+  file: 'ps5-product-console-hero-v1-concept',
+  title: 'Product page',
+  detail: 'The console hero anchors a black product page with white typography and blue purchase buttons.',
+  width: 3600,
+  height: 2000,
+  format: 'E-commerce / Product detail',
+  portrait: false,
+}, {
+  id: 'ps5-sidebar',
+  file: 'ps5-sidebar-console-blue-v1-concept',
+  title: 'Display / retargeting ad',
+  detail: 'A tightly grouped white headline leads into the console hero and a blue buy button.',
+  width: 1200,
+  height: 2200,
+  format: 'Display / Retargeting concept',
+  portrait: true,
+}];
+
 function coreExamples(items: PlacementExample[]): PlacementExample[] {
   const formats = [
     { matches: /(?:social|instagram)$/, title: 'Instagram ad', format: 'Paid social / Instagram', detail: 'Campaign photography adapted for an Instagram ad with a focused message and a clear next step.' },
@@ -364,12 +393,13 @@ export const campaigns = [
 ].map(campaign => ({ ...campaign, examples: coreExamples(campaign.examples) })).concat([
   { id: 'hermes', brand: 'Hermès', product: 'Click HH Bracelet', href: '/work/hermes-bracelet', examples: hermesExamples },
   { id: 'imarais', brand: 'IMARAIS', product: 'RISE / Lash & Brow Care Gummies', href: '/work/imarais-rise', examples: imaraisExamples },
+  { id: 'ps5', brand: 'PlayStation 5', product: 'Console', href: '/work/playstation-5', examples: ps5Examples },
 ]);
 
 export default function Placements() {
   return <div className="placements-page">
     <h1 className="sr-only">Photography placements</h1>
-    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a></nav>
+    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a><a href="#ps5">PS5 ↘</a></nav>
     {campaigns.map(campaign => <section id={campaign.id} key={campaign.id} className="placements-campaign" aria-labelledby={`${campaign.id}-heading`}>
       <div className="placements-brand-row"><div><h2 id={`${campaign.id}-heading`}>{campaign.brand.toUpperCase()} / PLACEMENTS</h2><p>{campaign.product}</p></div><p className="placements-disclosure">Concept designs by Concrete Orbit. Illustrative uses, offers and pricing.</p></div>
       <nav className="placements-jump" aria-label={`${campaign.brand} placement formats`}>{campaign.examples.map((example, index) => <a key={example.id} href={`#${example.id}`}>{example.title}</a>)}</nav>
