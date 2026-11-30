@@ -190,6 +190,14 @@ const mtAngelJointImages: PortfolioImage[] = [
   }
 ];
 
+const seedMatchedMacro: PortfolioImage = {
+  "src": "/images/projects/seed-pm02-color-matched-macro-1679.webp",
+  "srcSet": "/images/projects/seed-pm02-color-matched-macro-480.webp 480w, /images/projects/seed-pm02-color-matched-macro-960.webp 960w, /images/projects/seed-pm02-color-matched-macro-1600.webp 1600w, /images/projects/seed-pm02-color-matched-macro-1679.webp 1679w",
+  "width": 1679,
+  "height": 937,
+  "alt": "Color-matched Seed macro showing the green cap, frosted glass and Seed wordmark."
+};
+
 const seedTiltHero: PortfolioImage = {
   "src": "/images/projects/seed-pm02-approved-tilted-hero-2560.webp",
   "srcSet": "/images/projects/seed-pm02-approved-tilted-hero-480.webp 480w, /images/projects/seed-pm02-approved-tilted-hero-960.webp 960w, /images/projects/seed-pm02-approved-tilted-hero-1600.webp 1600w, /images/projects/seed-pm02-approved-tilted-hero-2560.webp 2560w",
@@ -378,9 +386,9 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Cropped hero · Bottle and box · Label detail · Packaging macro · Tilted hero',
-    cover: seedPm02Images[0],
-    gallery: [seedPm02Images[0], seedPm02Images[1], seedPm02Images[3], seedPm02Images[5], seedTiltHero],
+    deliverables: 'Macro · Tilted hero · Label extreme macro · Packaging macro',
+    cover: seedMatchedMacro,
+    gallery: [seedMatchedMacro, seedTiltHero, seedPm02Images[3], seedPm02Images[5]],
   },
   {
     slug: 'mt-angel-joint-solution',

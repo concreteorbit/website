@@ -113,9 +113,9 @@ const seedExamples = [
   },
   {
     "id": "seed-social",
-    "file": "seed-social-tilted-v3-concept",
+    "file": "seed-social-macro-v4-concept",
     "title": "Instagram ad",
-    "detail": "The uploaded tilted bottle hero fills the Instagram creative.",
+    "detail": "The color-matched Seed macro fills the Instagram ad frame.",
     "width": 540,
     "height": 1040,
     "format": "Social / Mobile",
@@ -156,7 +156,7 @@ const neuroExamples = [
   },
   {
     "id": "neuro-product",
-    "file": "neuro-product-campaign-v5-concept",
+    "file": "neuro-product-crop-v6-concept",
     "title": "Product page",
     "detail": "The tilted hero leads, with the upper packaging macro and bottom label macro as the two supporting photographs.",
     "width": 1600,
