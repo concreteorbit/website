@@ -241,7 +241,7 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  const hasStory = ['trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'mt-angel-joint-solution', 'hoka-ora-recovery-slides'].includes(project.slug);
+  const hasStory = ['trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'mt-angel-joint-solution', 'hoka-ora-recovery-slides', 'hermes-bracelet'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);

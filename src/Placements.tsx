@@ -347,6 +347,17 @@ type PlacementExample = {
   width: number; height: number; format: string; portrait?: boolean;
 };
 
+const hermesExamples: PlacementExample[] = [{
+  id: 'hermes-instagram',
+  file: 'hermes-instagram-macro-v1-concept',
+  title: 'Instagram ad',
+  detail: 'The bracelet macro fills the Instagram ad frame, focusing on the H clasp and patterned finish.',
+  width: 540,
+  height: 1040,
+  format: 'Paid social / Instagram',
+  portrait: true,
+}];
+
 function coreExamples(items: PlacementExample[]): PlacementExample[] {
   const formats = [
     { matches: /(?:social|instagram)$/, title: 'Instagram ad', format: 'Paid social / Instagram', detail: 'Campaign photography adapted for an Instagram ad with a focused message and a clear next step.' },
@@ -366,12 +377,14 @@ export const campaigns = [
   { id: 'seed', brand: 'Seed', product: 'PM-02™ Sleep + Restore', href: '/work/seed-pm02-sleep-restore', examples: seedExamples },
   { id: 'mt-angel', brand: 'Mt. Angel', product: 'Joint Solution', href: '/work/mt-angel-joint-solution', examples: mtAngelExamples },
   { id: 'hoka', brand: 'HOKA', product: 'ORA Recovery Slide', href: '/work/hoka-ora-recovery-slides', examples: hokaExamples },
-].map(campaign => ({ ...campaign, examples: coreExamples(campaign.examples) }));
+].map(campaign => ({ ...campaign, examples: coreExamples(campaign.examples) })).concat([
+  { id: 'hermes', brand: 'Hermès', product: 'Click HH Bracelet', href: '/work/hermes-bracelet', examples: hermesExamples },
+]);
 
 export default function Placements() {
   return <div className="placements-page">
     <h1 className="sr-only">Photography placements</h1>
-    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#mt-angel">Mt. Angel ↘</a><a href="#hoka">HOKA ↘</a></nav>
+    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#mt-angel">Mt. Angel ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a></nav>
     {campaigns.map(campaign => <section id={campaign.id} key={campaign.id} className="placements-campaign" aria-labelledby={`${campaign.id}-heading`}>
       <div className="placements-brand-row"><div><h2 id={`${campaign.id}-heading`}>{campaign.brand.toUpperCase()} / PLACEMENTS</h2><p>{campaign.product}</p></div><p className="placements-disclosure">Concept designs by Concrete Orbit. Illustrative uses, offers and pricing.</p></div>
       <nav className="placements-jump" aria-label={`${campaign.brand} placement formats`}>{campaign.examples.map((example, index) => <a key={example.id} href={`#${example.id}`}>{example.title}</a>)}</nav>
