@@ -1,6 +1,7 @@
 import type { Project } from './projectData';
 import { campaigns } from './Placements';
 import './campaign-story.css';
+import PlacementVariants from './PlacementVariants';
 
 const placementUses = [
   { title: 'Introduce the product.', detail: 'Campaign photography adapted for an Instagram ad, with a focused message and a clear next step.' },
@@ -20,7 +21,7 @@ export default function CampaignStory({ project }: { project: Project }) {
       </div></div>
       <div className="story-uses"><article className={`story-use${example.portrait ? ' story-use-portrait' : ''}`}>
         <div className="story-use-heading"><span>{example.format}</span><h3>{example.title}</h3></div>
-        <img src={`/images/placements/${example.file}-${example.width}.webp`} srcSet={`/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes="(max-width: 800px) 90vw, 64vw" width={example.width} height={example.height} alt={`${campaign.brand} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading="lazy" decoding="async"/>
+        {example.variants ? <PlacementVariants id={`${project.slug}-${example.id}`} brand={campaign.brand} variants={example.variants}/> : <img src={`/images/placements/${example.file}-${example.width}.webp`} srcSet={`/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes="(max-width: 800px) 90vw, 64vw" width={example.width} height={example.height} alt={`${campaign.brand} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading="lazy" decoding="async"/>}
       </article></div>
     </section>)}
   </div>;

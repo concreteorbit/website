@@ -1,4 +1,5 @@
 import './placements.css';
+import PlacementVariants, { type PlacementVariant } from './PlacementVariants';
 
 const examples = [
   {
@@ -344,7 +345,7 @@ const hokaExamples = [
 
 type PlacementExample = {
   id: string; file: string; title: string; detail: string;
-  width: number; height: number; format: string; portrait?: boolean;
+  width: number; height: number; format: string; portrait?: boolean; variants?: PlacementVariant[];
 };
 
 const hermesExamples: PlacementExample[] = [{
@@ -356,6 +357,20 @@ const hermesExamples: PlacementExample[] = [{
   height: 1040,
   format: 'Paid social / Instagram',
   portrait: true,
+}, {
+  id: 'hermes-product-page',
+  file: 'hermes-product-hero-v1-concept',
+  title: 'Product page',
+  detail: 'One continuous black product page with white typography. Explore hero, macro and slight macro versions.',
+  width: 1600,
+  height: 1563,
+  format: 'E-commerce / Product detail',
+  portrait: false,
+  variants: [
+    { label: 'Hero', file: 'hermes-product-hero-v1-concept', width: 1600, height: 1563 },
+    { label: 'Macro', file: 'hermes-product-macro-v1-concept', width: 1600, height: 1563 },
+    { label: 'Slight macro', file: 'hermes-product-slight-macro-v1-concept', width: 1600, height: 1563 },
+  ],
 }];
 
 function coreExamples(items: PlacementExample[]): PlacementExample[] {
@@ -391,7 +406,7 @@ export default function Placements() {
       <div className="placements-examples">{campaign.examples.map((example, index) => <article id={example.id} className={`placement-example${example.portrait ? ' placement-portrait' : ''}`} key={example.id}>
         <div className="placement-heading"><span className="placement-number">{String(index + 1).padStart(2, '0')}</span><div><span className="placement-format">{example.format}</span><h3>{example.title}</h3></div><p>{example.detail}</p></div>
         <div className="placement-preview">
-          <img src={`/images/placements/${example.file}-${example.width}.webp`} srcSet={`/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>
+          {example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={`/images/placements/${example.file}-${example.width}.webp`} srcSet={`/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
         </div>
       </article>)}</div>
       <div className="placements-end"><p>One campaign. Multiple points of connection.</p><a href={campaign.href}>Explore the original photographs ↗</a></div>
