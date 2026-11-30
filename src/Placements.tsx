@@ -395,6 +395,15 @@ const imaraisExamples: PlacementExample[] = [{
   height: 2080,
   format: 'E-commerce / Product detail',
   portrait: false,
+}, {
+  id: 'imarais-sidebar',
+  file: 'imarais-sidebar-hermes-format-v1-concept',
+  title: 'Display / retargeting ad',
+  detail: 'The straight hero sits beneath bold IMARAIS lettering, with a white-outlined shop button against black.',
+  width: 1200,
+  height: 2200,
+  format: 'Display / Retargeting concept',
+  portrait: true,
 }];
 
 function coreExamples(items: PlacementExample[]): PlacementExample[] {
