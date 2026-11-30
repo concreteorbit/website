@@ -14,7 +14,7 @@ type HomepageSelection = {
 // Featured campaigns lead; PlayStation and Harry's form the compact grid.
 const homepageSelections: HomepageSelection[] = [
   { slug: 'imarais-rise', title: 'IMARAIS', subtitle: 'RISE / IMARAIS BEAUTY', size: 'feature', alt: 'Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light.', stateLabel: 'MACRO' },
-  { slug: 'hermes-bracelet', title: 'HERMÈS', subtitle: 'Bracelet', size: 'feature', alt: 'Macro photograph of the brushed H clasp and patterned Hermes bracelet against black.', stateLabel: 'MACRO' },
+  { slug: 'hermes-bracelet', title: 'HERMÈS', subtitle: 'Click HH Bracelet', size: 'feature', alt: 'Macro photograph of the brushed H clasp and patterned Hermes bracelet against black.', stateLabel: 'MACRO' },
   { slug: 'neuro-sleep-recharge', title: 'NEURO', subtitle: 'Sleep & Recharge', size: 'feature', alt: 'Extreme macro of the Neuro wordmark and reflective Sleep & Recharge packaging label.', imageIndex: 1, stateLabel: 'EXTREME MACRO' },
   { slug: 'seed-pm02-sleep-restore', title: 'SEED', subtitle: 'PM-02 Sleep + Restore', size: 'feature', alt: 'Cropped angled view of the Seed PM-02 bottle, logo and label in cool directional light.', imageIndex: 0, stateLabel: 'CROPPED HERO' },
   { slug: 'trace-magnesium-glycinate', title: 'TRACE', subtitle: 'Magnesium Glycinate', size: 'feature', alt: 'Extreme macro of Trace Magnesium Glycinate in blue light.', stateLabel: 'EXTREME MACRO' },

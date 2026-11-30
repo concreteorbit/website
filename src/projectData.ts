@@ -325,7 +325,7 @@ export const projects: Project[] = [
   {
     slug: 'hermes-bracelet',
     name: 'HERMÈS',
-    brand: 'Bracelet',
+    brand: 'Click HH Bracelet',
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
