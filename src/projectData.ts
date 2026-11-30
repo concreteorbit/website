@@ -273,7 +273,77 @@ const neuroSleepImages: PortfolioImage[] = [
   }
 ];
 
+const imaraisImages: PortfolioImage[] = [
+  {
+    "src": "/images/projects/imarais-rise-macro-2560.webp",
+    "srcSet": "/images/projects/imarais-rise-macro-480.webp 480w, /images/projects/imarais-rise-macro-960.webp 960w, /images/projects/imarais-rise-macro-1600.webp 1600w, /images/projects/imarais-rise-macro-2560.webp 2560w",
+    "width": 2560,
+    "height": 1429,
+    "alt": "Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light."
+  },
+  {
+    "src": "/images/projects/imarais-rise-hero-2560.webp",
+    "srcSet": "/images/projects/imarais-rise-hero-480.webp 480w, /images/projects/imarais-rise-hero-960.webp 960w, /images/projects/imarais-rise-hero-1600.webp 1600w, /images/projects/imarais-rise-hero-2560.webp 2560w",
+    "width": 2560,
+    "height": 1765,
+    "alt": "IMARAIS BEAUTY RISE pouch against black in red directional light."
+  },
+  {
+    "src": "/images/projects/imarais-rise-slight-macro-2560.webp",
+    "srcSet": "/images/projects/imarais-rise-slight-macro-480.webp 480w, /images/projects/imarais-rise-slight-macro-960.webp 960w, /images/projects/imarais-rise-slight-macro-1600.webp 1600w, /images/projects/imarais-rise-slight-macro-2560.webp 2560w",
+    "width": 2560,
+    "height": 1429,
+    "alt": "Angled close view of the IMARAIS BEAUTY RISE pouch and label."
+  }
+];
+
+const hermesImages: PortfolioImage[] = [
+  {
+    "src": "/images/projects/hermes-bracelet-macro-2560.webp",
+    "srcSet": "/images/projects/hermes-bracelet-macro-480.webp 480w, /images/projects/hermes-bracelet-macro-960.webp 960w, /images/projects/hermes-bracelet-macro-1600.webp 1600w, /images/projects/hermes-bracelet-macro-2560.webp 2560w",
+    "width": 2560,
+    "height": 1429,
+    "alt": "Macro photograph of the brushed H clasp and patterned Hermes bracelet against black."
+  },
+  {
+    "src": "/images/projects/hermes-bracelet-hero-2560.webp",
+    "srcSet": "/images/projects/hermes-bracelet-hero-480.webp 480w, /images/projects/hermes-bracelet-hero-960.webp 960w, /images/projects/hermes-bracelet-hero-1600.webp 1600w, /images/projects/hermes-bracelet-hero-2560.webp 2560w",
+    "width": 2560,
+    "height": 1429,
+    "alt": "Hermes bracelet hero photograph in cool directional light against black."
+  },
+  {
+    "src": "/images/projects/hermes-bracelet-slight-macro-2560.webp",
+    "srcSet": "/images/projects/hermes-bracelet-slight-macro-480.webp 480w, /images/projects/hermes-bracelet-slight-macro-960.webp 960w, /images/projects/hermes-bracelet-slight-macro-1600.webp 1600w, /images/projects/hermes-bracelet-slight-macro-2560.webp 2560w",
+    "width": 2560,
+    "height": 1429,
+    "alt": "Angled close view of the Hermes bracelet clasp and patterned surface."
+  }
+];
+
 export const projects: Project[] = [
+  {
+    slug: 'hermes-bracelet',
+    name: 'HERMÈS',
+    brand: 'Bracelet',
+    tone: 'slate',
+    socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Macro · Hero · Slight macro',
+    cover: hermesImages[0],
+    gallery: hermesImages,
+  },
+  {
+    slug: 'imarais-rise',
+    name: 'IMARAIS',
+    brand: 'RISE / IMARAIS BEAUTY',
+    tone: 'slate',
+    socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Macro · Hero · Slight macro',
+    cover: imaraisImages[0],
+    gallery: imaraisImages,
+  },
   {
     slug: 'neuro-sleep-recharge',
     name: 'NEURO',
