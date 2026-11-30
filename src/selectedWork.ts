@@ -15,11 +15,7 @@ type HomepageSelection = {
 const homepageSelections: HomepageSelection[] = [
   { slug: 'imarais-rise', title: 'IMARAIS', subtitle: 'RISE / IMARAIS BEAUTY', size: 'feature', alt: 'Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light.', stateLabel: 'MACRO' },
   { slug: 'hermes-bracelet', title: 'HERMÈS', subtitle: 'Click HH Bracelet', size: 'feature', alt: 'Macro photograph of the brushed H clasp and patterned Hermes bracelet against black.', stateLabel: 'MACRO' },
-  { slug: 'neuro-sleep-recharge', title: 'NEURO', subtitle: 'Sleep & Recharge', size: 'feature', alt: 'Extreme macro of the Neuro wordmark and reflective Sleep & Recharge packaging label.', imageIndex: 0, stateLabel: 'EXTREME MACRO' },
-  { slug: 'seed-pm02-sleep-restore', title: 'SEED', subtitle: 'PM-02 Sleep + Restore', size: 'feature', alt: 'Color-matched Seed macro showing the green cap, frosted glass and Seed wordmark.', imageIndex: 0, stateLabel: 'MACRO' },
-  { slug: 'trace-magnesium-glycinate', title: 'TRACE', subtitle: 'Magnesium Glycinate', size: 'compact', alt: 'Extreme macro of Trace Magnesium Glycinate in blue light.', stateLabel: 'EXTREME MACRO' },
-  { slug: 'hoka-ora-recovery-slides', title: 'HOKA', subtitle: 'ORA Recovery Slides', size: 'feature', alt: 'Front hero of the HOKA ORA Recovery Slide in violet light.', imageIndex: 0, stateLabel: 'FRONT HERO' },
-  { slug: 'playstation-5', title: 'PLAYSTATION 5', subtitle: 'Console', size: 'compact', alt: 'Close view of the PlayStation emblem cut into the textured console panel.', imageIndex: 1, stateLabel: 'CONSOLE MACRO' },
+  { slug: 'playstation-5', title: 'PLAYSTATION 5', subtitle: 'Console', size: 'feature', alt: 'Close view of the PlayStation emblem cut into the textured console panel.', imageIndex: 1, stateLabel: 'CONSOLE MACRO' },
 ];
 
 export const selectedWork = homepageSelections.map(selection => {
