@@ -144,6 +144,14 @@ const ps5Images: PortfolioImage[] = [
   }
 ];
 
+const mtAngelLead: PortfolioImage = {
+  "src": "/images/projects/mt-angel-approved-macro-2560.webp",
+  "srcSet": "/images/projects/mt-angel-approved-macro-480.webp 480w, /images/projects/mt-angel-approved-macro-960.webp 960w, /images/projects/mt-angel-approved-macro-1600.webp 1600w, /images/projects/mt-angel-approved-macro-2560.webp 2560w",
+  "width": 2560,
+  "height": 1429,
+  "alt": "Angled macro of the Mt. Angel Joint Solution bottle, textured label and cap."
+};
+
 const mtAngelJointImages: PortfolioImage[] = [
   {
     "src": "/images/projects/mt-angel-joint-extreme-macro-2560.webp",
@@ -181,6 +189,14 @@ const mtAngelJointImages: PortfolioImage[] = [
     "alt": "Tilted Joint Solution bottle with cool highlights and space around the product."
   }
 ];
+
+const seedTiltHero: PortfolioImage = {
+  "src": "/images/projects/seed-pm02-approved-tilted-hero-2560.webp",
+  "srcSet": "/images/projects/seed-pm02-approved-tilted-hero-480.webp 480w, /images/projects/seed-pm02-approved-tilted-hero-960.webp 960w, /images/projects/seed-pm02-approved-tilted-hero-1600.webp 1600w, /images/projects/seed-pm02-approved-tilted-hero-2560.webp 2560w",
+  "width": 2560,
+  "height": 1717,
+  "alt": "Tilted Seed PM-02 Sleep + Restore bottle in cool directional light against black."
+};
 
 const seedPm02Images: PortfolioImage[] = [
   {
@@ -362,9 +378,9 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Cropped hero · Bottle and box · Cap detail · Label detail · Packaging hero · Packaging macro · Upright hero',
+    deliverables: 'Cropped hero · Bottle and box · Label detail · Packaging macro · Tilted hero',
     cover: seedPm02Images[0],
-    gallery: seedPm02Images,
+    gallery: [seedPm02Images[0], seedPm02Images[1], seedPm02Images[3], seedPm02Images[5], seedTiltHero],
   },
   {
     slug: 'mt-angel-joint-solution',
@@ -373,9 +389,9 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Extreme macro · Slight macro · Messaging macro · Upright hero · Tilted hero',
-    cover: mtAngelJointImages[2],
-    gallery: mtAngelJointImages,
+    deliverables: 'Macro · Upright hero · Extreme macro',
+    cover: mtAngelLead,
+    gallery: [mtAngelLead, mtAngelJointImages[3], mtAngelJointImages[0]],
   },
   {
     slug: 'playstation-5',

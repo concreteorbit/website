@@ -243,9 +243,7 @@ function ProjectPage({ project }: { project: Project }) {
   const hasStory = ['trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'mt-angel-joint-solution', 'hoka-ora-recovery-slides'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
-  const rows = project.slug === 'seed-pm02-sleep-restore'
-    ? [[showcaseImages[1]], showcaseImages.slice(2, 4), showcaseImages.slice(4, 6), [showcaseImages[6]]]
-    : campaignImageRows(showcaseImages);
+  const rows = campaignImageRows(showcaseImages);
   return <>
   <section className={`project-detail section-pad curated-project compact-project project-${project.slug}`}>
     <a className="back-link" href="/#work"><Arrow direction="left"/> PROJECT INDEX</a>
