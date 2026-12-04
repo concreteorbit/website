@@ -1,0 +1,4 @@
+.campaign-pending{min-height:clamp(320px,48vw,640px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:48px 24px;border:1px solid #283139;background:#050709;text-align:center;margin-bottom:36px}
+.campaign-pending p{margin:0;color:#aebcc6;font-size:16px;line-height:1.6}
+.campaign-pending .campaign-pending-label{color:#dbe4eb;font-size:14px;letter-spacing:1.6px}
+@media(max-width:600px){.campaign-pending{min-height:360px;padding:36px 20px}}

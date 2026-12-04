@@ -12,7 +12,7 @@ export type Project = {
   brand: string;
   services: string[];
   deliverables: string;
-  cover: PortfolioImage;
+  cover?: PortfolioImage;
   gallery: PortfolioImage[];
   tone: string;
   socialHandle: string;
@@ -241,6 +241,16 @@ const hermesImages: PortfolioImage[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    slug: 'kinu-m47',
+    name: 'KINU M47',
+    brand: 'Hand Grinder',
+    tone: 'slate',
+    socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Hero · Macro',
+    gallery: [],
+  },
   {
     slug: 'hermes-bracelet',
     name: 'HERMÈS',
