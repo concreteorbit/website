@@ -361,6 +361,24 @@ const kinuExamples: PlacementExample[] = [{
   height: 2080,
   format: 'E-commerce / Product detail',
   fullResolution: true,
+}, {
+  id: 'kinu-sidebar-macro',
+  file: 'kinu-sidebar-macro-v1-concept',
+  title: 'Display / retargeting ad — Macro',
+  detail: 'The adjustment-dial macro sits below clear KINU branding and “Precision in the details.”, with an invitation to explore the M47.',
+  width: 2000,
+  height: 2000,
+  format: 'Display / Retargeting concept',
+  portrait: true,
+}, {
+  id: 'kinu-sidebar-hero',
+  file: 'kinu-sidebar-hero-v1-concept',
+  title: 'Display / retargeting ad — Hero',
+  detail: 'The finalized hero uses the same headline and call to action, showing the complete grinder and handle.',
+  width: 2000,
+  height: 2000,
+  format: 'Display / Retargeting concept',
+  portrait: true,
 }];
 
 const ps5Examples: PlacementExample[] = [{
