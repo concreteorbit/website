@@ -248,8 +248,45 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Hero · Macro',
-    gallery: [],
+    deliverables: 'Hero · Slight macro · Lower macro · Macro · Handle detail',
+    cover: {"src":"/images/projects/kinu-m47-hero-3840.webp","srcSet":"/images/projects/kinu-m47-hero-1200.webp 1200w, /images/projects/kinu-m47-hero-2560.webp 2560w, /images/projects/kinu-m47-hero-3840.webp 3840w","width":3840,"height":2143,"alt":"KINU M47 hand grinder hero photograph against black."},
+    gallery: [
+  {
+    "src": "/images/projects/kinu-m47-hero-3840.webp",
+    "srcSet": "/images/projects/kinu-m47-hero-1200.webp 1200w, /images/projects/kinu-m47-hero-2560.webp 2560w, /images/projects/kinu-m47-hero-3840.webp 3840w",
+    "width": 3840,
+    "height": 2143,
+    "alt": "KINU M47 hand grinder hero photograph against black."
+  },
+  {
+    "src": "/images/projects/kinu-m47-slight-macro-3-2408.webp",
+    "srcSet": "/images/projects/kinu-m47-slight-macro-3-1200.webp 1200w, /images/projects/kinu-m47-slight-macro-3-2408.webp 2408w",
+    "width": 2408,
+    "height": 1354,
+    "alt": "Close view of the KINU M47 adjustment dial, shaft and handle."
+  },
+  {
+    "src": "/images/projects/kinu-m47-lower-macro-3840.webp",
+    "srcSet": "/images/projects/kinu-m47-lower-macro-1200.webp 1200w, /images/projects/kinu-m47-lower-macro-2560.webp 2560w, /images/projects/kinu-m47-lower-macro-3840.webp 3840w",
+    "width": 3840,
+    "height": 2143,
+    "alt": "Macro of the KINU wordmark and brushed steel grinder body."
+  },
+  {
+    "src": "/images/projects/kinu-m47-macro-3840.webp",
+    "srcSet": "/images/projects/kinu-m47-macro-1200.webp 1200w, /images/projects/kinu-m47-macro-2560.webp 2560w, /images/projects/kinu-m47-macro-3840.webp 3840w",
+    "width": 3840,
+    "height": 2143,
+    "alt": "Diagonal macro of the KINU logo and brushed steel surface."
+  },
+  {
+    "src": "/images/projects/kinu-m47-slight-macro-4-3840.webp",
+    "srcSet": "/images/projects/kinu-m47-slight-macro-4-1200.webp 1200w, /images/projects/kinu-m47-slight-macro-4-2560.webp 2560w, /images/projects/kinu-m47-slight-macro-4-3840.webp 3840w",
+    "width": 3840,
+    "height": 2143,
+    "alt": "Wide close view of the KINU M47 handle, adjustment assembly and upper body."
+  }
+],
   },
   {
     slug: 'hermes-bracelet',
