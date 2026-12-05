@@ -1,0 +1,6 @@
+.placement-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.placement-option{min-width:0;margin:0}.placement-option figcaption{font-size:16px;color:#d1e2eb;margin:0 0 14px}
+.placement-option a{display:block;border:1px solid #283139}.placement-option a:focus-visible{outline:2px solid #dcecff;outline-offset:4px}
+.placement-option img{display:block;width:100%;height:auto}
+.placement-example:has(.placement-options) .placement-preview{max-width:none;background:transparent;border:0;overflow:visible}
+@media(max-width:1100px){.placement-options{grid-template-columns:minmax(0,1fr);gap:32px}.placement-option{width:100%;max-width:640px;margin-inline:auto}}

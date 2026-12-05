@@ -1,4 +1,5 @@
 import './placements.css';
+import PlacementOptions, { type PlacementOption } from './PlacementOptions';
 import PlacementVariants, { type PlacementVariant } from './PlacementVariants';
 
 const examples = [
@@ -282,7 +283,7 @@ const hokaExamples = [
 
 type PlacementExample = {
   id: string; file: string; title: string; detail: string;
-  width: number; height: number; format: string; portrait?: boolean; variants?: PlacementVariant[]; fullResolution?: boolean;
+  width: number; height: number; format: string; portrait?: boolean; variants?: PlacementVariant[]; fullResolution?: boolean; options?: PlacementOption[];
 };
 
 const hermesExamples: PlacementExample[] = [{
@@ -343,43 +344,76 @@ const imaraisExamples: PlacementExample[] = [{
   portrait: true,
 }];
 
-const kinuExamples: PlacementExample[] = [{
-  id: 'kinu-instagram',
-  file: 'kinu-instagram-hero-v2-concept',
-  title: 'Instagram ad',
-  detail: 'The finalized hero photograph is cropped square inside a light-mode Instagram ad.',
-  width: 1620,
-  height: 3120,
-  format: 'Paid social / Instagram',
-  portrait: true,
-}, {
-  id: 'kinu-product-page',
-  file: 'kinu-product-page-v2-concept',
-  title: 'Product page',
-  detail: 'The supplied portrait crop anchors a light product page with product information and a clear purchase area.',
-  width: 3600,
-  height: 2080,
-  format: 'E-commerce / Product detail',
-  fullResolution: true,
-}, {
-  id: 'kinu-sidebar-macro',
-  file: 'kinu-sidebar-macro-v1-concept',
-  title: 'Display / retargeting ad — Macro',
-  detail: 'The adjustment-dial macro sits below clear KINU branding and “Precision in the details.”, with an invitation to explore the M47.',
-  width: 2000,
-  height: 2000,
-  format: 'Display / Retargeting concept',
-  portrait: true,
-}, {
-  id: 'kinu-sidebar-hero',
-  file: 'kinu-sidebar-hero-v1-concept',
-  title: 'Display / retargeting ad — Hero',
-  detail: 'The finalized hero uses the same headline and call to action, showing the complete grinder and handle.',
-  width: 2000,
-  height: 2000,
-  format: 'Display / Retargeting concept',
-  portrait: true,
-}];
+const kinuExamples: PlacementExample[] = [
+  {
+    "id": "kinu-product-page",
+    "file": "kinu-grouped-product-preview",
+    "title": "Product page",
+    "detail": "The finalized hero anchors the product page.",
+    "width": 3600,
+    "height": 2080,
+    "format": "E-commerce / Product detail",
+    "fullResolution": true
+  },
+  {
+    "id": "kinu-instagram",
+    "file": "kinu-grouped-instagram-hero-preview",
+    "title": "Instagram ads",
+    "detail": "Three image options for a paid Instagram ad: hero, dial macro and logo macro.",
+    "width": 1620,
+    "height": 3120,
+    "format": "Paid advertising / Instagram",
+    "options": [
+      {
+        "label": "Hero",
+        "file": "kinu-grouped-instagram-hero-preview",
+        "width": 1620,
+        "height": 3120
+      },
+      {
+        "label": "Dial macro",
+        "file": "kinu-grouped-instagram-dial-edge-preview",
+        "width": 1620,
+        "height": 3120
+      },
+      {
+        "label": "Logo macro",
+        "file": "kinu-grouped-instagram-logo-preview",
+        "width": 1620,
+        "height": 3120
+      }
+    ]
+  },
+  {
+    "id": "kinu-sidebar",
+    "file": "kinu-grouped-sidebar-hero-preview",
+    "title": "Sidebar ads",
+    "detail": "Three sidebar ad options with “Precision in the details.” and a clear path to explore the M47.",
+    "width": 2000,
+    "height": 2000,
+    "format": "Display advertising / Sidebar",
+    "options": [
+      {
+        "label": "Hero",
+        "file": "kinu-grouped-sidebar-hero-preview",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "label": "Dial macro",
+        "file": "kinu-grouped-sidebar-dial-preview",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "label": "Logo macro",
+        "file": "kinu-grouped-sidebar-logo-preview",
+        "width": 2000,
+        "height": 2000
+      }
+    ]
+  }
+];
 
 const ps5Examples: PlacementExample[] = [{
   id: 'ps5-instagram',
@@ -445,7 +479,7 @@ export default function Placements() {
       <div className="placements-examples">{campaign.examples.map((example, index) => <article id={example.id} className={`placement-example${example.portrait ? ' placement-portrait' : ''}`} key={example.id}>
         <div className="placement-heading"><span className="placement-number">{String(index + 1).padStart(2, '0')}</span><div><span className="placement-format">{example.format}</span><h3>{example.title}</h3></div><p>{example.detail}</p></div>
         <div className="placement-preview">
-          {example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
+          {example.options ? <PlacementOptions brand={campaign.brand} format={example.title} options={example.options}/> : example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
         </div>
       </article>)}</div>
       <div className="placements-end"><p>One campaign. Multiple points of connection.</p><a href={campaign.href}>Explore the original photographs ↗</a></div>
