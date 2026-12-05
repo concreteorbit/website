@@ -282,7 +282,7 @@ const hokaExamples = [
 
 type PlacementExample = {
   id: string; file: string; title: string; detail: string;
-  width: number; height: number; format: string; portrait?: boolean; variants?: PlacementVariant[];
+  width: number; height: number; format: string; portrait?: boolean; variants?: PlacementVariant[]; fullResolution?: boolean;
 };
 
 const hermesExamples: PlacementExample[] = [{
@@ -343,6 +343,26 @@ const imaraisExamples: PlacementExample[] = [{
   portrait: true,
 }];
 
+const kinuExamples: PlacementExample[] = [{
+  id: 'kinu-instagram',
+  file: 'kinu-instagram-hero-v2-concept',
+  title: 'Instagram ad',
+  detail: 'The finalized hero photograph is cropped square inside a light-mode Instagram ad.',
+  width: 1620,
+  height: 3120,
+  format: 'Paid social / Instagram',
+  portrait: true,
+}, {
+  id: 'kinu-product-page',
+  file: 'kinu-product-page-v2-concept',
+  title: 'Product page',
+  detail: 'The supplied portrait crop anchors a light product page with product information and a clear purchase area.',
+  width: 3600,
+  height: 2080,
+  format: 'E-commerce / Product detail',
+  fullResolution: true,
+}];
+
 const ps5Examples: PlacementExample[] = [{
   id: 'ps5-instagram',
   file: 'ps5-instagram-console-macro-v1-concept',
@@ -394,19 +414,20 @@ export const campaigns = [
   { id: 'hermes', brand: 'Hermès', product: 'Click HH Bracelet', href: '/work/hermes-bracelet', examples: hermesExamples },
   { id: 'imarais', brand: 'IMARAIS', product: 'RISE / Lash & Brow Care Gummies', href: '/work/imarais-rise', examples: imaraisExamples },
   { id: 'ps5', brand: 'PlayStation 5', product: 'Console', href: '/work/playstation-5', examples: ps5Examples },
+  { id: 'kinu', brand: 'KINU', product: 'M47 / Hand Grinder', href: '/work/kinu-m47', examples: kinuExamples },
 ]);
 
 export default function Placements() {
   return <div className="placements-page">
     <h1 className="sr-only">Photography placements</h1>
-    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a><a href="#ps5">PS5 ↘</a></nav>
+    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a><a href="#ps5">PS5 ↘</a><a href="#kinu">KINU</a></nav>
     {campaigns.map(campaign => <section id={campaign.id} key={campaign.id} className="placements-campaign" aria-labelledby={`${campaign.id}-heading`}>
       <div className="placements-brand-row"><div><h2 id={`${campaign.id}-heading`}>{campaign.brand.toUpperCase()} / PLACEMENTS</h2><p>{campaign.product}</p></div><p className="placements-disclosure">Concept designs by Concrete Orbit. Illustrative uses, offers and pricing.</p></div>
       <nav className="placements-jump" aria-label={`${campaign.brand} placement formats`}>{campaign.examples.map((example, index) => <a key={example.id} href={`#${example.id}`}>{example.title}</a>)}</nav>
       <div className="placements-examples">{campaign.examples.map((example, index) => <article id={example.id} className={`placement-example${example.portrait ? ' placement-portrait' : ''}`} key={example.id}>
         <div className="placement-heading"><span className="placement-number">{String(index + 1).padStart(2, '0')}</span><div><span className="placement-format">{example.format}</span><h3>{example.title}</h3></div><p>{example.detail}</p></div>
         <div className="placement-preview">
-          {example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
+          {example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
         </div>
       </article>)}</div>
       <div className="placements-end"><p>One campaign. Multiple points of connection.</p><a href={campaign.href}>Explore the original photographs ↗</a></div>
