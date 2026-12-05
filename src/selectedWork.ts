@@ -16,6 +16,7 @@ const homepageSelections: HomepageSelection[] = [
   { slug: 'imarais-rise', title: 'IMARAIS', subtitle: 'RISE / IMARAIS BEAUTY', size: 'feature', alt: 'Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light.', stateLabel: 'MACRO' },
   { slug: 'hermes-bracelet', title: 'HERMÈS', subtitle: 'Click HH Bracelet', size: 'feature', alt: 'Macro photograph of the brushed H clasp and patterned Hermes bracelet against black.', stateLabel: 'MACRO' },
   { slug: 'playstation-5', title: 'PLAYSTATION 5', subtitle: 'Console', size: 'feature', alt: 'Close view of the PlayStation emblem cut into the textured console panel.', imageIndex: 1, stateLabel: 'CONSOLE MACRO' },
+  { slug: 'kinu-m47', title: 'KINU M47', subtitle: 'Hand Grinder', size: 'feature', alt: 'Diagonal macro photograph of the KINU logo and brushed steel grinder body against black.', imageIndex: 3, stateLabel: 'MACRO' },
 ];
 
 export const selectedWork = homepageSelections.map(selection => {
