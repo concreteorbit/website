@@ -16,7 +16,7 @@ export default function CampaignStory({ project }: { project: Project }) {
   return <div className="campaign-story">
     <div className="story-intro"><p>Campaign placements</p><span>Concept designs by Concrete Orbit. Illustrative uses, offers and pricing.</span></div>
     {campaign.examples.map((example, index) => {
-      const use = example.id === 'kinu-product-page' ? placementUses[1] : example.id === 'kinu-instagram' ? placementUses[0] : placementUses[index] ?? placementUses[2];
+      const use = /(?:product|product-page)$/.test(example.id) ? placementUses[1] : /(?:social|instagram)$/.test(example.id) ? placementUses[0] : placementUses[2];
       return <section className="story-group" key={example.id} aria-labelledby={`placement-${example.id}`}>
       <div className="story-source"><div className="story-source-inner">
         <div className="story-source-heading"><span>{String(index + 1).padStart(2, '0')} / {example.title}</span><h2 id={`placement-${example.id}`}>{use.title}</h2></div>

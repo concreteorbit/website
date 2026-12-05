@@ -1,4 +1,5 @@
 .placement-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.placement-options-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .placement-option{min-width:0;margin:0}.placement-option figcaption{font-size:16px;color:#d1e2eb;margin:0 0 14px}
 .placement-option a{display:block;border:1px solid #283139}.placement-option a:focus-visible{outline:2px solid #dcecff;outline-offset:4px}
 .placement-option img{display:block;width:100%;height:auto}

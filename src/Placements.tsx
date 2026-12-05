@@ -287,15 +287,6 @@ type PlacementExample = {
 };
 
 const hermesExamples: PlacementExample[] = [{
-  id: 'hermes-instagram',
-  file: 'hermes-instagram-macro-v2-sharp-concept',
-  title: 'Instagram ad',
-  detail: 'The bracelet macro fills the Instagram ad frame, focusing on the H clasp and patterned finish.',
-  width: 1620,
-  height: 3120,
-  format: 'Paid social / Instagram',
-  portrait: true,
-}, {
   id: 'hermes-product-page',
   file: 'hermes-product-macro-v1-concept',
   title: 'Product page',
@@ -305,26 +296,34 @@ const hermesExamples: PlacementExample[] = [{
   format: 'E-commerce / Product detail',
   portrait: false,
 }, {
-  id: 'hermes-sidebar',
-  file: 'hermes-sidebar-macro-v1-concept',
-  title: 'Display / retargeting ad',
-  detail: 'Bold white Hermès lettering sits above the bracelet macro, with a focused shop call to action below.',
-  width: 1200,
-  height: 2200,
-  format: 'Display / Retargeting concept',
-  portrait: true,
-}];
-
-const imaraisExamples: PlacementExample[] = [{
-  id: 'imarais-instagram',
-  file: 'imarais-instagram-macro-v1-concept',
-  title: 'Instagram ad',
-  detail: 'The red-lit RISE macro fills a light-mode Instagram placement, with a focused shop call to action.',
+  id: 'hermes-instagram',
+  file: 'hermes-instagram-hero-v2-sharp-concept',
+  title: 'Instagram ads',
+  detail: 'Three bracelet angles in the same Instagram ad: hero, slight macro and macro.',
   width: 1620,
   height: 3120,
   format: 'Paid social / Instagram',
-  portrait: true,
+  options: [
+    { label: 'Hero', file: 'hermes-instagram-hero-v2-sharp-concept', width: 1620, height: 3120 },
+    { label: 'Slight macro', file: 'hermes-instagram-slight-macro-v2-sharp-concept', width: 1620, height: 3120 },
+    { label: 'Macro', file: 'hermes-instagram-macro-v2-sharp-concept', width: 1620, height: 3120 },
+  ],
 }, {
+  id: 'hermes-sidebar',
+  file: 'hermes-sidebar-hero-v1-concept',
+  title: 'Sidebar ads',
+  detail: 'Hero, slight macro and macro options beneath bold Hermès lettering and above a focused shop call to action.',
+  width: 1200,
+  height: 2200,
+  format: 'Display / Retargeting concept',
+  options: [
+    { label: 'Hero', file: 'hermes-sidebar-hero-v1-concept', width: 1200, height: 2200 },
+    { label: 'Slight macro', file: 'hermes-sidebar-slight-macro-v1-concept', width: 1200, height: 2200 },
+    { label: 'Macro', file: 'hermes-sidebar-macro-v1-concept', width: 1200, height: 2200 },
+  ],
+}];
+
+const imaraisExamples: PlacementExample[] = [{
   id: 'imarais-product-page',
   file: 'imarais-product-straight-hero-white-v1-concept',
   title: 'Product page',
@@ -334,14 +333,29 @@ const imaraisExamples: PlacementExample[] = [{
   format: 'E-commerce / Product detail',
   portrait: false,
 }, {
+  id: 'imarais-instagram',
+  file: 'imarais-instagram-hero-v1-concept',
+  title: 'Instagram ads',
+  detail: 'The RISE hero and macro photographs in matching Instagram ads with a focused shop call to action.',
+  width: 1620,
+  height: 3120,
+  format: 'Paid social / Instagram',
+  options: [
+    { label: 'Hero', file: 'imarais-instagram-hero-v1-concept', width: 1620, height: 3120 },
+    { label: 'Macro', file: 'imarais-instagram-macro-v1-concept', width: 1620, height: 3120 },
+  ],
+}, {
   id: 'imarais-sidebar',
   file: 'imarais-sidebar-hermes-format-v1-concept',
-  title: 'Display / retargeting ad',
-  detail: 'The straight hero sits beneath bold IMARAIS lettering, with a white-outlined shop button against black.',
+  title: 'Sidebar ads',
+  detail: 'Hero and macro options beneath bold IMARAIS lettering, with a white-outlined shop button against black.',
   width: 1200,
   height: 2200,
   format: 'Display / Retargeting concept',
-  portrait: true,
+  options: [
+    { label: 'Hero', file: 'imarais-sidebar-hermes-format-v1-concept', width: 1200, height: 2200 },
+    { label: 'Macro', file: 'imarais-sidebar-macro-v1-concept', width: 1200, height: 2200 },
+  ],
 }];
 
 const kinuExamples: PlacementExample[] = [
