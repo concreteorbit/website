@@ -248,7 +248,7 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Hero · Slight macro · Lower macro · Macro · Handle detail',
+    deliverables: 'Hero · Slight macro · Logo macro · Handle detail',
     cover: {"src":"/images/projects/kinu-m47-hero-3840.webp","srcSet":"/images/projects/kinu-m47-hero-1200.webp 1200w, /images/projects/kinu-m47-hero-2560.webp 2560w, /images/projects/kinu-m47-hero-3840.webp 3840w","width":3840,"height":2143,"alt":"KINU M47 hand grinder hero photograph against black."},
     gallery: [
   {
@@ -271,13 +271,6 @@ export const projects: Project[] = [
     "width": 3840,
     "height": 2143,
     "alt": "Macro of the KINU wordmark and brushed steel grinder body."
-  },
-  {
-    "src": "/images/projects/kinu-m47-macro-3840.webp",
-    "srcSet": "/images/projects/kinu-m47-macro-1200.webp 1200w, /images/projects/kinu-m47-macro-2560.webp 2560w, /images/projects/kinu-m47-macro-3840.webp 3840w",
-    "width": 3840,
-    "height": 2143,
-    "alt": "Diagonal macro of the KINU logo and brushed steel surface."
   },
   {
     "src": "/images/projects/kinu-m47-slight-macro-4-3840.webp",
