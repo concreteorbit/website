@@ -16,7 +16,6 @@ export type Project = {
   gallery: PortfolioImage[];
   tone: string;
   socialHandle: string;
-  collaboration?: { credit: string; label: string; description: string };
 };
 
 function campaignImage(
@@ -246,11 +245,6 @@ export const projects: Project[] = [
     slug: 'kinu-m47',
     name: 'KINU M47',
     brand: 'Hand Grinder',
-    collaboration: {
-      credit: 'Concrete Orbit × KINU',
-      label: 'Brand collaboration',
-      description: 'Product photography for KINU’s Instagram, with photographer credit and a customer discount code.',
-    },
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
