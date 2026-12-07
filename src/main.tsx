@@ -44,9 +44,10 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
     <a className="homepage-campaign-stage" href={`/work/${selection.slug}`} aria-label={`View ${selection.title} ${selection.subtitle} campaign`} style={{ '--campaign-ratio': `${image.width} / ${image.height}` } as React.CSSProperties}>
       <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={selection.size === 'feature' ? '100vw' : '(max-width: 600px) 100vw, 50vw'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
       <div className="homepage-campaign-info">
-        <span className="homepage-campaign-kicker">CAMPAIGN / {String(index + 1).padStart(2, '0')}</span>
+        <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span>
         <h3>{selection.title}</h3>
         <p className="homepage-campaign-product">{selection.subtitle}</p>
+        {project.collaboration ? <p className="homepage-collaboration-credit">{project.collaboration.credit}</p> : null}
         <p className="homepage-campaign-services">{project.services.join(' · ')}</p>
         <span className="homepage-campaign-link" aria-hidden="true">VIEW CAMPAIGN <span><Arrow/></span></span>
       </div>
@@ -247,6 +248,10 @@ function ProjectPage({ project }: { project: Project }) {
   <section className={`project-detail section-pad curated-project compact-project project-${project.slug}`}>
     <a className="back-link" href="/#work"><Arrow direction="left"/> PROJECT INDEX</a>
     <div className="detail-heading"><h1>{project.name}</h1><p>{project.brand}</p></div>
+    {project.collaboration ? <div className="project-collaboration">
+      <span>{project.collaboration.label}</span>
+      <p>{project.collaboration.credit}</p>
+    </div> : null}
     {showcaseImages.length ? <><div className="campaign-gallery" aria-label={`${project.name} campaign photographs`}>
       {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead"/> : null}
       <div className="campaign-paired-grid">{rows.map((row) => <div className={`campaign-paired-row${row.length === 1 ? ' campaign-paired-row-single' : ''}`} style={{ '--campaign-pair-left': `${row[0].width / row[0].height}fr`, '--campaign-pair-right': row[1] ? `${row[1].width / row[1].height}fr` : '1fr' } as React.CSSProperties} key={row[0].src}>{row.map((image) => <CampaignPhoto image={image} index={showcaseImages.indexOf(image) + 1} size="medium" wide={row.length === 1} key={image.src}/>)}</div>)}</div>

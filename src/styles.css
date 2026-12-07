@@ -1496,6 +1496,11 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 .compact-project .detail-heading{padding-top:clamp(30px,4vw,56px);padding-bottom:28px}
 .compact-project .detail-heading h1{margin:0}
 .compact-project .project-positioning{margin-bottom:0}
+.homepage-collaboration-credit{margin:14px 0 0;color:#e1e8ed;font:400 16px/1.5 'DM Sans',Arial,sans-serif}
+.homepage-work-grid .homepage-campaign-kinu-m47 .homepage-campaign-kicker{display:block;color:#b6c3cb;font:400 14px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:0}
+.project-collaboration{padding:22px 0 26px}
+.project-collaboration>span{color:var(--lab-muted);font:400 14px/1.5 'DM Sans',Arial,sans-serif}
+.project-collaboration>p{margin:7px 0 0;font:500 clamp(20px,2vw,28px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.025em}
 .compact-project .campaign-gallery{display:flex;flex-direction:column;gap:var(--campaign-grid-gap);width:100%;max-width:none;margin-inline:auto}
 .campaign-photo{position:relative;margin:0;min-width:0}
 .campaign-photo .portfolio-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;background:#000}
