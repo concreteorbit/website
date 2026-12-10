@@ -221,6 +221,7 @@ function photoTypeLabel(src: string) {
   if (name.includes('kinu-m47-lower-macro')) return 'LOWER MACRO';
   if (name.includes('kinu-m47-macro-')) return 'MACRO';
   if (name.includes('kinu-revised-final-macro-')) return 'MACRO';
+  if (name.includes('kinu-corrected-macro-')) return 'MACRO';
   if (name.includes('extreme-macro')) return 'EXTREME MACRO';
   if (name.includes('slight-macro')) return 'SLIGHT MACRO';
   if (name.includes('hero-copy') || name.includes('copy-space') || name.includes('copyspace')) return 'HERO + COPY SPACE';
