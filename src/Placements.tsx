@@ -361,7 +361,7 @@ const imaraisExamples: PlacementExample[] = [{
 const kinuExamples: PlacementExample[] = [
   {
     "id": "kinu-product-page",
-    "file": "kinu-grouped-product-preview",
+    "file": "kinu-corrected-product-hero-20261210",
     "title": "Product page",
     "detail": "The finalized hero anchors the product page.",
     "width": 3600,
@@ -371,7 +371,7 @@ const kinuExamples: PlacementExample[] = [
   },
   {
     "id": "kinu-instagram",
-    "file": "kinu-grouped-instagram-hero-preview",
+    "file": "kinu-corrected-instagram-hero-20261210",
     "title": "Instagram ads",
     "detail": "Three image options for a paid Instagram ad: hero, dial macro and logo macro.",
     "width": 1620,
@@ -380,7 +380,7 @@ const kinuExamples: PlacementExample[] = [
     "options": [
       {
         "label": "Hero",
-        "file": "kinu-grouped-instagram-hero-preview",
+        "file": "kinu-corrected-instagram-hero-20261210",
         "width": 1620,
         "height": 3120
       },
@@ -400,7 +400,7 @@ const kinuExamples: PlacementExample[] = [
   },
   {
     "id": "kinu-sidebar",
-    "file": "kinu-grouped-sidebar-hero-preview",
+    "file": "kinu-corrected-sidebar-hero-20261210",
     "title": "Sidebar ads",
     "detail": "Three sidebar ad options with “Precision in the details.” and a clear path to explore the M47.",
     "width": 2000,
@@ -409,7 +409,7 @@ const kinuExamples: PlacementExample[] = [
     "options": [
       {
         "label": "Hero",
-        "file": "kinu-grouped-sidebar-hero-preview",
+        "file": "kinu-corrected-sidebar-hero-20261210",
         "width": 2000,
         "height": 2000
       },
