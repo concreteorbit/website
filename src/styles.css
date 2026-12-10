@@ -1577,3 +1577,7 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 .homepage-work-grid .homepage-secondary-grid .homepage-campaign-link{opacity:1}
 @media(max-width:1000px){.homepage-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.homepage-secondary-grid{grid-template-columns:1fr;gap:24px}.homepage-work-grid .homepage-secondary-grid .homepage-campaign-info{padding:18px}}
+
+/* KINU collaboration introduction and forthcoming community code. */
+.project-collaboration .project-collaboration-description{max-width:58ch;margin:14px 0 0;color:#b5bec4;font:400 14px/1.7 'DM Sans',Arial,sans-serif;letter-spacing:0}
+.project-collaboration .project-collaboration-discount{max-width:58ch;margin:7px 0 0;color:#98a7b0;font:400 12px/1.7 'DM Sans',Arial,sans-serif;letter-spacing:0}

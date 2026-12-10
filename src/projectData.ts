@@ -16,7 +16,7 @@ export type Project = {
   gallery: PortfolioImage[];
   tone: string;
   socialHandle: string;
-  collaboration?: { credit: string; label: string };
+  collaboration?: { credit: string; label: string; description?: string; discountNote?: string };
 };
 
 function campaignImage(
@@ -241,25 +241,27 @@ const hermesImages: PortfolioImage[] = [
   }
 ];
 
+const kinuCorrectedHero: PortfolioImage = {
+  "src": "/images/projects/kinu-corrected-hero-20261210-3840.webp",
+  "srcSet": "/images/projects/kinu-corrected-hero-20261210-1200.webp 1200w, /images/projects/kinu-corrected-hero-20261210-2560.webp 2560w, /images/projects/kinu-corrected-hero-20261210-3840.webp 3840w",
+  "width": 3840,
+  "height": 2143,
+  "alt": "KINU M47 hand grinder with brushed steel body and curved crank against black."
+};
+
 export const projects: Project[] = [
   {
     slug: 'kinu-m47',
     name: 'KINU M47',
     brand: 'Hand Grinder',
-    collaboration: { credit: 'Concrete Orbit × KINU', label: 'Brand collaboration' },
+    collaboration: { credit: 'Concrete Orbit × KINU', label: 'Brand collaboration', description: 'Product photography created in collaboration with KINU.', discountNote: 'A discount code for the Concrete Orbit community is coming soon.' },
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
     deliverables: 'Hero · Extreme macro · Macro · Slight macro',
-    cover: {"src":"/images/projects/kinu-revised-final-hero-3840.webp","srcSet":"/images/projects/kinu-revised-final-hero-1200.webp 1200w, /images/projects/kinu-revised-final-hero-3840.webp 3840w","width":3840,"height":2143,"alt":"Finalized KINU hand grinder hero photograph against black."},
+    cover: kinuCorrectedHero,
     gallery: [
-  {
-    "src": "/images/projects/kinu-revised-final-hero-3840.webp",
-    "srcSet": "/images/projects/kinu-revised-final-hero-1200.webp 1200w, /images/projects/kinu-revised-final-hero-3840.webp 3840w",
-    "width": 3840,
-    "height": 2143,
-    "alt": "Finalized KINU hand grinder hero photograph against black."
-  },
+  kinuCorrectedHero,
   {
     "src": "/images/projects/kinu-revised-final-extreme-macro-3840.webp",
     "srcSet": "/images/projects/kinu-revised-final-extreme-macro-1200.webp 1200w, /images/projects/kinu-revised-final-extreme-macro-3840.webp 3840w",
@@ -268,15 +270,15 @@ export const projects: Project[] = [
     "alt": "Extreme macro of the printed KINU wordmark and emblem on brushed steel."
   },
   {
-    "src": "/images/projects/kinu-revised-final-macro-2408.webp",
-    "srcSet": "/images/projects/kinu-revised-final-macro-1200.webp 1200w, /images/projects/kinu-revised-final-macro-2408.webp 2408w",
-    "width": 2408,
-    "height": 1354,
-    "alt": "Macro of the KINU adjustment mechanism, shaft and curved handle."
+    "src": "/images/projects/kinu-corrected-macro-20261210-1979.webp",
+    "srcSet": "/images/projects/kinu-corrected-macro-20261210-1200.webp 1200w, /images/projects/kinu-corrected-macro-20261210-1979.webp 1979w",
+    "width": 1979,
+    "height": 1113,
+    "alt": "Macro of the KINU adjustment mechanism, shaft and knurled metal dials."
   },
   {
-    "src": "/images/projects/kinu-revised-final-slight-macro-3840.webp",
-    "srcSet": "/images/projects/kinu-revised-final-slight-macro-1200.webp 1200w, /images/projects/kinu-revised-final-slight-macro-3840.webp 3840w",
+    "src": "/images/projects/kinu-corrected-slight-macro-20261210-3840.webp",
+    "srcSet": "/images/projects/kinu-corrected-slight-macro-20261210-1200.webp 1200w, /images/projects/kinu-corrected-slight-macro-20261210-2560.webp 2560w, /images/projects/kinu-corrected-slight-macro-20261210-3840.webp 3840w",
     "width": 3840,
     "height": 2143,
     "alt": "Overhead slight macro of the KINU adjustment dial and brushed steel detail."

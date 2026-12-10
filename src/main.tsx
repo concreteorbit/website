@@ -251,6 +251,8 @@ function ProjectPage({ project }: { project: Project }) {
     {project.collaboration ? <div className="project-collaboration">
       <span>{project.collaboration.label}</span>
       <p>{project.collaboration.credit}</p>
+      {project.collaboration.description ? <p className="project-collaboration-description">{project.collaboration.description}</p> : null}
+      {project.collaboration.discountNote ? <p className="project-collaboration-discount">{project.collaboration.discountNote}</p> : null}
     </div> : null}
     {showcaseImages.length ? <><div className="campaign-gallery" aria-label={`${project.name} campaign photographs`}>
       {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead"/> : null}
