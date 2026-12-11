@@ -21,20 +21,18 @@ function Arrow({ direction = 'up-right' }: { direction?: 'up-right' | 'down-righ
   };
   return <svg className="site-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" focusable="false"><path d={paths[direction]}/></svg>;
 }
-function scrollToContact(event: React.MouseEvent<HTMLAnchorElement>) {
-  const target = document.getElementById('contact');
-  if (!target) return;
-
-  event.preventDefault();
-  window.history.replaceState(null, '', '#contact');
-
-  const alignContact = () => target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  alignContact();
-  window.requestAnimationFrame(alignContact);
-  window.setTimeout(alignContact, 250);
-  window.setTimeout(alignContact, 900);
+function Header() {
+  const [open, setOpen] = useState(false);
+  return <header className="header">
+    <a className="wordmark" href="/" aria-label="Concrete Orbit home">concrete orbit</a>
+    <button className="menu-button" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>{open ? 'Close −' : 'Menu +'}</button>
+    <nav id="navigation" className={open ? 'navigation open' : 'navigation'} aria-label="Main navigation">
+      <a href="/#work" onClick={() => setOpen(false)}>Selected work</a>
+      <a href="/#studio" onClick={() => setOpen(false)}>The studio</a>
+      <a className="nav-cta" href="/work-with-me" aria-current={window.location.pathname.replace(/\/$/, '') === '/work-with-me' ? 'page' : undefined} onClick={() => setOpen(false)}>Work with me <span><Arrow/></span></a>
+    </nav>
+  </header>;
 }
-function Header({ contactHref }: { contactHref: string }) { const [open, setOpen] = useState(false); return <header className="header"><a className="wordmark" href="/" aria-label="Concrete Orbit home">concrete orbit</a><button className="menu-button" aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>{open ? 'Close −' : 'Menu +'}</button><nav id="navigation" className={open ? 'navigation open' : 'navigation'} aria-label="Main navigation"><a href="/#work" onClick={() => setOpen(false)}>Selected work</a><a href="/#studio" onClick={() => setOpen(false)}>The studio</a><a className="nav-cta" href={contactHref} onClick={(event) => { setOpen(false); scrollToContact(event); }}>Start a project <span><Arrow/></span></a></nav></header>; }
 function ImageFrame({ image, tone = 'hero-tone', label, priority = false, sizes = '(max-width: 700px) 100vw, 90vw' }: { image?: PortfolioImage | null; tone?: string; label: string; priority?: boolean; sizes?: string }) { return image ? <img className="portfolio-image" src={image.src} srcSet={image.srcSet} sizes={sizes} alt={image.alt} width={image.width} height={image.height} loading={priority ? 'eager' : 'lazy'} decoding="async"/> : <div className={`image-placeholder ${tone}`} role="img" aria-label={`${label}, image to be supplied`}><span className="frame-corner top-left"/><span className="frame-corner bottom-right"/><span className="placeholder-cross">+</span><div className="placeholder-caption"><span>IMAGE PLACEHOLDER</span></div></div>; }
 
 function HomepageCampaign({ selection, index }: { selection: (typeof selectedWork)[number]; index: number }) {
@@ -106,6 +104,20 @@ function Contact() {
 }
 
 function Footer() { return <footer className="section-pad"><div className="footer-top"><a className="wordmark" href="/">concrete orbit</a><p>Based in Washington, DC.<br/>Working worldwide.</p><a href="#top">Back to top <Arrow direction="up"/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Concrete Orbit</span><a href="https://www.instagram.com/concreteorbitvisuals/" target="_blank" rel="noopener noreferrer" aria-label="Concrete Orbit on Instagram (opens in a new tab)" style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></footer>; }
+
+function WorkWithMe() {
+  return <section className="work-with-me section-pad" aria-labelledby="work-with-me-title">
+    <a className="back-link" href="/#work"><Arrow direction="left"/> Selected work</a>
+    <div className="work-with-me-content">
+      <span className="eyebrow">WORK WITH CONCRETE ORBIT</span>
+      <h1 id="work-with-me-title">Let’s make it easy.</h1>
+      <p className="work-with-me-lead">Have a product in mind? Let’s work together through Behance.</p>
+      <p>Send me a message with your product, the images you need and your timing. We can discuss the direction and arrange the project there.</p>
+      <a className="behance-project-button" href="https://www.behance.net/simonjackson10" target="_blank" rel="noopener noreferrer" aria-label="Work with me on Behance (opens in a new tab)">Work with me on Behance <Arrow/></a>
+      <p className="work-with-me-email">Prefer email? <a href="mailto:hello@concreteorbit.com">hello@concreteorbit.com</a></p>
+    </div>
+  </section>;
+}
 
 function Home() {
   return <>
@@ -271,5 +283,5 @@ function ProjectPage({ project }: { project: Project }) {
   </>;
 }
 
-function App() { const path = window.location.pathname.replace(/\/$/, '') || '/'; const project = projects.find(p => path === `/work/${p.slug}`); const isPlacements = path === '/placements'; useEffect(() => { const title = isPlacements ? 'Placements | Concrete Orbit' : project ? `${project.name} | Concrete Orbit` : path === '/' ? 'Concrete Orbit | Cinematic Product Photography' : 'Page not found | Concrete Orbit'; document.title = title; document.querySelector('meta[property="og:title"]')?.setAttribute('content', title); if (isPlacements) document.querySelector('meta[name="description"]')?.setAttribute('content', 'Explore campaign photography in context: Instagram ads, product pages and display / retargeting ad concepts by Concrete Orbit.'); if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.gallery.length ? `${project.name}: ${project.gallery.length}-image product campaign by Concrete Orbit.` : `${project.name}: ${project.brand} campaign in preparation by Concrete Orbit.`); }, [project, path]); useEffect(() => { const id = decodeURIComponent(window.location.hash.slice(1)); if (!id) return; const scrollToTarget = () => document.getElementById(id)?.scrollIntoView({ block: 'start' }); const frame = window.requestAnimationFrame(scrollToTarget); const timers = [250, 1000, 2500].map(delay => window.setTimeout(scrollToTarget, delay)); const pendingImages = Array.from(document.images).filter(image => !image.complete); pendingImages.forEach(image => image.addEventListener('load', scrollToTarget)); window.addEventListener('load', scrollToTarget, { once: true }); return () => { window.cancelAnimationFrame(frame); timers.forEach(timer => window.clearTimeout(timer)); pendingImages.forEach(image => image.removeEventListener('load', scrollToTarget)); window.removeEventListener('load', scrollToTarget); }; }, [path]); const contactHref = path === '/' || project || isPlacements ? '#contact' : '/#contact'; return <><a className="skip-link" href="#main">Skip to content</a><div id="top"/><Header contactHref={contactHref}/><main id="main">{path === '/' ? <Home/> : isPlacements ? <><Placements/><Contact/></> : project ? <ProjectPage project={project}/> : <section className="not-found section-pad"><span className="eyebrow">404 / OUT OF ORBIT</span><h1>Nothing here. Yet.</h1><a href="/">Return to the studio <Arrow direction="right"/></a></section>}</main><Footer/></>; }
+function App() { const path = window.location.pathname.replace(/\/$/, '') || '/'; const project = projects.find(p => path === `/work/${p.slug}`); const isPlacements = path === '/placements'; const isWorkWithMe = path === '/work-with-me'; useEffect(() => { const title = isWorkWithMe ? 'Work with me | Concrete Orbit' : isPlacements ? 'Placements | Concrete Orbit' : project ? `${project.name} | Concrete Orbit` : path === '/' ? 'Concrete Orbit | Cinematic Product Photography' : 'Page not found | Concrete Orbit'; document.title = title; document.querySelector('meta[property="og:title"]')?.setAttribute('content', title); if (isWorkWithMe) { const description = 'Work with Simon Jackson at Concrete Orbit through Behance. Discuss your product photography project, direction and timing.'; document.querySelector('meta[name="description"]')?.setAttribute('content', description); document.querySelector('meta[property="og:description"]')?.setAttribute('content', description); } if (isPlacements) document.querySelector('meta[name="description"]')?.setAttribute('content', 'Explore campaign photography in context: Instagram ads, product pages and display / retargeting ad concepts by Concrete Orbit.'); if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.gallery.length ? `${project.name}: ${project.gallery.length}-image product campaign by Concrete Orbit.` : `${project.name}: ${project.brand} campaign in preparation by Concrete Orbit.`); }, [project, path]); useEffect(() => { const id = decodeURIComponent(window.location.hash.slice(1)); if (!id) return; const scrollToTarget = () => document.getElementById(id)?.scrollIntoView({ block: 'start' }); const frame = window.requestAnimationFrame(scrollToTarget); const timers = [250, 1000, 2500].map(delay => window.setTimeout(scrollToTarget, delay)); const pendingImages = Array.from(document.images).filter(image => !image.complete); pendingImages.forEach(image => image.addEventListener('load', scrollToTarget)); window.addEventListener('load', scrollToTarget, { once: true }); return () => { window.cancelAnimationFrame(frame); timers.forEach(timer => window.clearTimeout(timer)); pendingImages.forEach(image => image.removeEventListener('load', scrollToTarget)); window.removeEventListener('load', scrollToTarget); }; }, [path]); return <><a className="skip-link" href="#main">Skip to content</a><div id="top"/><Header/><main id="main">{path === '/' ? <Home/> : isWorkWithMe ? <WorkWithMe/> : isPlacements ? <><Placements/><Contact/></> : project ? <ProjectPage project={project}/> : <section className="not-found section-pad"><span className="eyebrow">404 / OUT OF ORBIT</span><h1>Nothing here. Yet.</h1><a href="/">Return to the studio <Arrow direction="right"/></a></section>}</main><Footer/></>; }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

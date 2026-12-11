@@ -1581,3 +1581,19 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 /* KINU collaboration introduction and forthcoming community code. */
 .project-collaboration .project-collaboration-description{max-width:58ch;margin:14px 0 0;color:#b5bec4;font:400 14px/1.7 'DM Sans',Arial,sans-serif;letter-spacing:0}
 .project-collaboration .project-collaboration-discount{max-width:58ch;margin:7px 0 0;color:#98a7b0;font:400 12px/1.7 'DM Sans',Arial,sans-serif;letter-spacing:0}
+
+/* A focused route from the portfolio to a Behance project inquiry. */
+.work-with-me{min-height:calc(100svh - 82px);padding-top:38px;padding-bottom:clamp(72px,10vw,140px)}
+.work-with-me-content{max-width:800px;margin:clamp(56px,9vw,120px) auto 0}
+.work-with-me-content>.eyebrow{color:var(--lab-accent)}
+.work-with-me h1{margin:22px 0 30px;font:500 clamp(44px,7vw,88px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.06em}
+.work-with-me-content>p{max-width:56ch;margin:18px 0;color:#aeb8c0;font:400 16px/1.8 'DM Sans',Arial,sans-serif}
+.work-with-me-content>.work-with-me-lead{max-width:36ch;color:var(--lab-white);font-size:clamp(20px,2.3vw,26px);line-height:1.5}
+.behance-project-button{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-height:56px;max-width:100%;margin-top:24px;padding:17px 22px;border:1px solid var(--lab-accent);background:var(--lab-accent);color:#05070a;font:500 13px/1.5 'Space Grotesk',sans-serif;transition:background .2s ease,border-color .2s ease}
+.behance-project-button:hover{background:#a4e8ff;border-color:#a4e8ff}
+.behance-project-button .site-arrow{width:18px;height:18px}
+.work-with-me-content>.work-with-me-email{margin-top:24px;font-size:13px;color:var(--lab-muted)}
+.work-with-me-email a{color:#c5cdd1;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.work-with-me-email a:hover{color:var(--lab-accent)}
+@media(max-width:600px){.work-with-me{min-height:calc(100svh - 70px);padding-top:28px}.work-with-me-content{margin-top:60px}.work-with-me h1{font-size:clamp(42px,11vw,64px)}.behance-project-button{width:100%;gap:20px}.work-with-me-content>p{font-size:15px}.work-with-me-content>.work-with-me-lead{font-size:21px}.work-with-me-content>.work-with-me-email{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.behance-project-button{transition:none}}
