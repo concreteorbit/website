@@ -1597,3 +1597,29 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 .work-with-me-email a:hover{color:var(--lab-accent)}
 @media(max-width:600px){.work-with-me{min-height:calc(100svh - 70px);padding-top:28px}.work-with-me-content{margin-top:60px}.work-with-me h1{font-size:clamp(42px,11vw,64px)}.behance-project-button{width:100%;gap:20px}.work-with-me-content>p{font-size:15px}.work-with-me-content>.work-with-me-lead{font-size:21px}.work-with-me-content>.work-with-me-email{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.behance-project-button{transition:none}}
+
+/* Give homepage photographs more space and keep the Hermes opener at a calmer scale. */
+.homepage-work-grid .homepage-campaign-list{
+  width:min(92%,1600px);
+  margin-inline:auto;
+  gap:clamp(18px,2.4vw,36px);
+}
+.project-hermes-bracelet .campaign-photo-lead{
+  width:min(92%,1200px);
+  margin-inline:auto;
+}
+@media(min-width:601px){
+  .homepage-work-grid .homepage-campaign-list{
+    grid-template-rows:none;
+    grid-auto-rows:clamp(400px,80svh,900px);
+  }
+}
+@media(min-width:701px){
+  .project-hermes-bracelet .campaign-photo-lead{width:min(86%,1200px)}
+}
+@media(max-width:600px){
+  .homepage-work-grid .homepage-campaign-list{
+    width:calc(100% - 32px);
+    gap:24px;
+  }
+}
