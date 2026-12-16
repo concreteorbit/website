@@ -13,7 +13,7 @@ type HomepageSelection = {
 
 // Featured campaigns lead; the remaining work forms the compact grid.
 const homepageSelections: HomepageSelection[] = [
-  { slug: 'kinu-m47', title: 'KINU M47', subtitle: 'Hand Grinder', size: 'feature', alt: 'Finalized hero photograph of the KINU M47 hand grinder against black.', stateLabel: 'HERO' },
+  { slug: 'kinu-m47', title: 'KINU M47', subtitle: 'Hand Grinder', size: 'feature', alt: 'Overhead detail of the KINU M47 adjustment dial and brushed steel finish.', stateLabel: 'DIAL DETAIL' },
   { slug: 'imarais-rise', title: 'IMARAIS', subtitle: 'RISE / IMARAIS BEAUTY', size: 'feature', alt: 'Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light.', stateLabel: 'MACRO' },
   { slug: 'trace-magnesium-glycinate', title: 'TRACE MINERALS', subtitle: 'Magnesium Glycinate', size: 'feature', alt: 'Extreme macro of the Trace Magnesium Glycinate label and ribbed cap in electric blue light.', imageIndex: 0, stateLabel: 'EXTREME MACRO' },
   { slug: 'hermes-bracelet', title: 'HERMÈS', subtitle: 'Click HH Bracelet', size: 'feature', alt: 'Macro photograph of the brushed H clasp and patterned Hermes bracelet against black.', stateLabel: 'MACRO' },
