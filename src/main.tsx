@@ -113,7 +113,7 @@ function WorkWithMe() {
       <h1 id="work-with-me-title">Let’s make it easy.</h1>
       <p className="work-with-me-lead">Have a product in mind? Let’s work together.</p>
       <p>Email me your product, the images you need and your timing.</p>
-      <a className="work-with-me-email-link" href="mailto:hello@concreteorbit.com">hello@concreteorbit.com <Arrow/></a>
+      <a className="email-address" href="mailto:hello@concreteorbit.com">hello@concreteorbit.com</a>
     </div>
   </section>;
 }
