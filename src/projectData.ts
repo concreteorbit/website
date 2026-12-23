@@ -259,32 +259,22 @@ const kinuCorrectedDial: PortfolioImage = {
 
 const mtAngelImages: PortfolioImage[] = [
   {
-    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-3840.webp",
-    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-2560.webp 2560w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-3840.webp 3840w",
-    "width": 3840,
-    "height": 2160,
+    "src": "/images/projects/mt-angel-joint-solution-original-v2-hero-full.jpg",
+    "width": 4505,
+    "height": 2534,
     "alt": "Mt. Angel Joint Solution bottle in cool directional light against black."
   },
   {
-    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-3328.webp",
-    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-2560.webp 2560w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-3328.webp 3328w",
-    "width": 3328,
-    "height": 1872,
+    "src": "/images/projects/mt-angel-joint-solution-original-v2-slight-macro-full.jpg",
+    "width": 3338,
+    "height": 1878,
     "alt": "Close view of the Mt. Angel cap, reflective glass and upper label."
   },
   {
-    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-2048.webp",
-    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-2048.webp 2048w",
+    "src": "/images/projects/mt-angel-joint-solution-original-v2-bottom-macro-full.jpg",
     "width": 2048,
     "height": 1152,
     "alt": "Macro of the Joint Solution label, printed texture and ingredient lettering."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-3840.webp",
-    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-2560.webp 2560w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-3840.webp 3840w",
-    "width": 3840,
-    "height": 2160,
-    "alt": "Mt. Angel Joint Solution hero with open black copy space to the right."
   }
 ];
 
@@ -296,7 +286,7 @@ export const projects: Project[] = [
     tone: 'slate',
     socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Hero · Slight macro · Macro · Copy-space hero',
+    deliverables: 'Hero · Slight macro · Macro',
     cover: mtAngelImages[0],
     gallery: mtAngelImages,
   },
