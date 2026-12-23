@@ -16,7 +16,7 @@
 .ma-instagram,.ma-instagram button,.ma-instagram p,.ma-instagram b,.ma-instagram span,.ma-instagram small{font-family:Arial,Helvetica,sans-serif}
 .ma-instagram{max-width:700px;margin-inline:auto}
 .ma-photo-switch{display:flex;justify-content:center;gap:1.1cqw;padding:3.2cqw 2cqw 0}
-.ma-photo-switch button{border:1px solid #39445d;background:transparent;color:#bec7d9;border-radius:3cqw;padding:1.1cqw 2.2cqw;font-size:1.4cqw;line-height:1.4;cursor:pointer}
+.ma-photo-switch button{border:1px solid #39445d;background:transparent;color:#bec7d9;border-radius:3cqw;padding:1.1cqw 2.2cqw;min-height:36px;font-size:clamp(11px,1.4cqw,14px);line-height:1.4;cursor:pointer}
 .ma-photo-switch button[aria-pressed=true]{background:#becaff;color:#11192d;border-color:#becaff}
 .ma-photo-switch button:focus-visible,.ma-product-thumbnails button:focus-visible{outline:2px solid #b4c3ff;outline-offset:3px}
 .ma-ig-stage{display:flex;justify-content:center;padding:5.3cqw 0 5cqw}
@@ -103,6 +103,7 @@
 .ma-sidebar-action small{display:block;text-align:center;font-size:.8cqw;letter-spacing:.2em;color:#9aa8d6;margin-top:2cqw}
 
 @container(max-width:500px){
+  .ma-phone{zoom:1.55}
   .ma-product-nav{height:16cqw;font-size:2cqw;padding:0 5cqw}.ma-product-nav .ma-wordmark{font-size:3.7cqw}.ma-product-utilities svg{width:3.3cqw;height:3.3cqw}
   .ma-browser-bar{height:5.8cqw;font-size:1.2cqw}.ma-browser-bar>span:nth-child(2){padding:.5cqw 8cqw}
   .ma-product-crumb{font-size:1.6cqw;padding:4cqw 5cqw 3cqw}
