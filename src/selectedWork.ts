@@ -13,6 +13,7 @@ type HomepageSelection = {
 
 // Featured campaigns lead; the remaining work forms the compact grid.
 const homepageSelections: HomepageSelection[] = [
+  { slug: 'mt-angel-joint-solution', title: 'MT ANGEL', subtitle: 'Joint Solution', size: 'feature', alt: 'Mt. Angel Joint Solution bottle in cool directional light against black.', stateLabel: 'HERO' },
   { slug: 'kinu-m47', title: 'KINU M47', subtitle: 'Hand Grinder', size: 'feature', alt: 'Overhead detail of the KINU M47 adjustment dial and brushed steel finish.', stateLabel: 'DIAL DETAIL' },
   { slug: 'imarais-rise', title: 'IMARAIS', subtitle: 'RISE / IMARAIS BEAUTY', size: 'feature', alt: 'Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light.', stateLabel: 'MACRO' },
   { slug: 'trace-magnesium-glycinate', title: 'TRACE MINERALS', subtitle: 'Magnesium Glycinate', size: 'feature', alt: 'Extreme macro of the Trace Magnesium Glycinate label and ribbed cap in electric blue light.', imageIndex: 0, stateLabel: 'EXTREME MACRO' },

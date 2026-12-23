@@ -1653,3 +1653,12 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
     aspect-ratio:auto!important;
   }
 }
+
+/* MT ANGEL leads at the same scale as KINU; the remaining projects stay paired. */
+.homepage-work-grid .homepage-campaign-mt-angel-joint-solution .homepage-campaign-image{object-fit:contain!important}
+@media(min-width:481px){
+  .homepage-work-grid .homepage-campaign-list>.homepage-campaign-mt-angel-joint-solution{grid-column:1 / -1}
+}
+@media(min-width:601px){
+  .homepage-work-grid .homepage-campaign-list>.homepage-campaign-mt-angel-joint-solution .homepage-campaign-stage{height:clamp(440px,76svh,840px);aspect-ratio:auto!important}
+}

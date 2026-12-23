@@ -257,7 +257,49 @@ const kinuCorrectedDial: PortfolioImage = {
     "alt": "Overhead slight macro of the KINU adjustment dial and brushed steel detail."
   };
 
+const mtAngelImages: PortfolioImage[] = [
+  {
+    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-3840.webp",
+    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-2560.webp 2560w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-3840.webp 3840w",
+    "width": 3840,
+    "height": 2160,
+    "alt": "Mt. Angel Joint Solution bottle in cool directional light against black."
+  },
+  {
+    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-3328.webp",
+    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-2560.webp 2560w, /images/projects/mt-angel-joint-solution-final-correct-20261223-slight-macro-3328.webp 3328w",
+    "width": 3328,
+    "height": 1872,
+    "alt": "Close view of the Mt. Angel cap, reflective glass and upper label."
+  },
+  {
+    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-2048.webp",
+    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-bottom-macro-2048.webp 2048w",
+    "width": 2048,
+    "height": 1152,
+    "alt": "Macro of the Joint Solution label, printed texture and ingredient lettering."
+  },
+  {
+    "src": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-3840.webp",
+    "srcSet": "/images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-480.webp 480w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-960.webp 960w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-1600.webp 1600w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-2560.webp 2560w, /images/projects/mt-angel-joint-solution-final-correct-20261223-hero-copy-space-3840.webp 3840w",
+    "width": 3840,
+    "height": 2160,
+    "alt": "Mt. Angel Joint Solution hero with open black copy space to the right."
+  }
+];
+
 export const projects: Project[] = [
+  {
+    slug: 'mt-angel-joint-solution',
+    name: 'MT ANGEL',
+    brand: 'Joint Solution',
+    tone: 'slate',
+    socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Hero · Slight macro · Macro · Copy-space hero',
+    cover: mtAngelImages[0],
+    gallery: mtAngelImages,
+  },
   {
     slug: 'kinu-m47',
     name: 'KINU M47',
