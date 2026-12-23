@@ -1,6 +1,7 @@
 import type { Project } from './projectData';
 import { campaigns } from './Placements';
 import './campaign-story.css';
+import MtAngelPlacement from './MtAngelPlacement';
 import PlacementVariants from './PlacementVariants';
 import PlacementOptions from './PlacementOptions';
 
@@ -24,7 +25,7 @@ export default function CampaignStory({ project }: { project: Project }) {
       </div></div>
       <div className="story-uses"><article className={`story-use${example.portrait ? ' story-use-portrait' : ''}`}>
         <div className="story-use-heading"><span>{example.format}</span><h3>{example.title}</h3></div>
-        {example.options ? <PlacementOptions brand={campaign.brand} format={example.title} options={example.options}/> : example.variants ? <PlacementVariants id={`${project.slug}-${example.id}`} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes="(max-width: 800px) 90vw, 64vw" width={example.width} height={example.height} alt={`${campaign.brand} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading="lazy" decoding="async"/>}
+        {example.mtAngelFormat ? <MtAngelPlacement format={example.mtAngelFormat}/> : example.options ? <PlacementOptions brand={campaign.brand} format={example.title} options={example.options}/> : example.variants ? <PlacementVariants id={`${project.slug}-${example.id}`} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes="(max-width: 800px) 90vw, 64vw" width={example.width} height={example.height} alt={`${campaign.brand} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading="lazy" decoding="async"/>}
       {example.id === 'imarais-product-page' ? <a href="/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp" target="_blank" rel="noopener noreferrer" style={{display:'inline-block',marginTop:12,color:'#b6c9d9',fontSize:12}}>Open full-resolution product page ↗</a> : null}</article></div>
     </section>; })}
   </div>;

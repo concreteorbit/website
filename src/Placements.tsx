@@ -1,4 +1,5 @@
 import './placements.css';
+import MtAngelPlacement from './MtAngelPlacement';
 import PlacementOptions, { type PlacementOption } from './PlacementOptions';
 import PlacementVariants, { type PlacementVariant } from './PlacementVariants';
 
@@ -283,8 +284,22 @@ const hokaExamples = [
 
 type PlacementExample = {
   id: string; file: string; title: string; detail: string;
-  width: number; height: number; format: string; portrait?: boolean; variants?: PlacementVariant[]; fullResolution?: boolean; options?: PlacementOption[];
+  width: number; height: number; format: string; portrait?: boolean; mtAngelFormat?: 'instagram' | 'product' | 'sidebar'; variants?: PlacementVariant[]; fullResolution?: boolean; options?: PlacementOption[];
 };
+
+const mtAngelExamples: PlacementExample[] = [{
+  id: 'mt-angel-instagram', file: '', title: 'Instagram ad',
+  detail: 'Three original photographs in a familiar Instagram frame, with image-led creative and a short caption.',
+  width: 1000, height: 1200, format: 'Paid social / Instagram', portrait: true, mtAngelFormat: 'instagram',
+}, {
+  id: 'mt-angel-product-page', file: '', title: 'Product page',
+  detail: 'The hero and two detail photographs sit alongside a product page styled with the bottle’s light geometric lettering and blue accents.',
+  width: 1600, height: 1080, format: 'E-commerce / Product detail', portrait: false, mtAngelFormat: 'product',
+}, {
+  id: 'mt-angel-sidebar', file: '', title: 'Display / retargeting ad',
+  detail: 'A vertical ad pairs Joint Solution photography with bottle-inspired typography and a direct invitation to explore the formula.',
+  width: 1000, height: 1000, format: 'Display / Retargeting concept', portrait: true, mtAngelFormat: 'sidebar',
+}];
 
 const hermesExamples: PlacementExample[] = [{
   id: 'hermes-product-page',
@@ -472,6 +487,7 @@ function coreExamples(items: PlacementExample[]): PlacementExample[] {
 }
 
 export const campaigns = [
+  { id: 'mt-angel', brand: 'MT ANGEL', product: 'Joint Solution', href: '/work/mt-angel-joint-solution', examples: mtAngelExamples },
   { id: 'trace', brand: 'Trace', product: 'Magnesium Glycinate', href: '/work/trace-magnesium-glycinate', examples },
   { id: 'neuro', brand: 'Neuro', product: 'Sleep & Recharge', href: '/work/neuro-sleep-recharge', examples: neuroExamples },
   { id: 'seed', brand: 'Seed', product: 'PM-02™ Sleep + Restore', href: '/work/seed-pm02-sleep-restore', examples: seedExamples },
@@ -486,14 +502,14 @@ export const campaigns = [
 export default function Placements() {
   return <div className="placements-page">
     <h1 className="sr-only">Photography placements</h1>
-    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a><a href="#ps5">PS5 ↘</a><a href="#kinu">KINU</a></nav>
+    <nav className="placements-campaign-nav" aria-label="Placement campaigns"><a href="#mt-angel">MT ANGEL ↘</a><a href="#trace">Trace ↘</a><a href="#seed">Seed ↘</a><a href="#neuro">Neuro ↘</a><a href="#hoka">HOKA ↘</a><a href="#hermes">Hermès ↘</a><a href="#imarais">IMARAIS ↘</a><a href="#ps5">PS5 ↘</a><a href="#kinu">KINU</a></nav>
     {campaigns.map(campaign => <section id={campaign.id} key={campaign.id} className="placements-campaign" aria-labelledby={`${campaign.id}-heading`}>
       <div className="placements-brand-row"><div><h2 id={`${campaign.id}-heading`}>{campaign.brand.toUpperCase()} / PLACEMENTS</h2><p>{campaign.product}</p></div><p className="placements-disclosure">Concept designs by Concrete Orbit. Illustrative uses, offers and pricing.</p></div>
       <nav className="placements-jump" aria-label={`${campaign.brand} placement formats`}>{campaign.examples.map((example, index) => <a key={example.id} href={`#${example.id}`}>{example.title}</a>)}</nav>
       <div className="placements-examples">{campaign.examples.map((example, index) => <article id={example.id} className={`placement-example${example.portrait ? ' placement-portrait' : ''}`} key={example.id}>
         <div className="placement-heading"><span className="placement-number">{String(index + 1).padStart(2, '0')}</span><div><span className="placement-format">{example.format}</span><h3>{example.title}</h3></div><p>{example.detail}</p></div>
         <div className="placement-preview">
-          {example.options ? <PlacementOptions brand={campaign.brand} format={example.title} options={example.options}/> : example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
+          {example.mtAngelFormat ? <MtAngelPlacement format={example.mtAngelFormat}/> : example.options ? <PlacementOptions brand={campaign.brand} format={example.title} options={example.options}/> : example.variants ? <PlacementVariants id={example.id} brand={campaign.brand} variants={example.variants}/> : <img src={example.id === 'imarais-product-page' ? '/images/placements/imarais-product-straight-hero-white-v2-lossless-3600.webp' : `/images/placements/${example.file}-${example.width}.webp`} srcSet={example.id === 'imarais-product-page' || example.fullResolution ? undefined : `/images/placements/${example.file}-800.webp 800w, /images/placements/${example.file}-${example.width}.webp ${example.width}w`} sizes={example.portrait ? '(max-width:700px) 100vw, 700px' : '95vw'} width={example.width} height={example.height} alt={`${campaign.brand} ${campaign.product} ${example.title.toLowerCase()} concept using photography by Concrete Orbit.`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async"/>}
         </div>
       </article>)}</div>
       <div className="placements-end"><p>One campaign. Multiple points of connection.</p><a href={campaign.href}>Explore the original photographs ↗</a></div>
