@@ -1706,7 +1706,7 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .homepage-featured-grid>.homepage-campaign:nth-child(3){grid-column:2;grid-row:2}
  .homepage-work-grid .homepage-featured-grid>.homepage-campaign .homepage-campaign-stage{height:auto;aspect-ratio:4/3!important}
  .homepage-work-grid .homepage-featured-grid>.homepage-campaign:first-child .homepage-campaign-stage{aspect-ratio:3/2!important}
- .homepage-work-grid .homepage-featured-grid>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:14px}
+ .homepage-work-grid .homepage-featured-grid>.homepage-campaign .homepage-campaign-info{position:absolute;z-index:3;left:12px;right:12px;top:auto;bottom:14px;width:auto;padding:0}
  .homepage-work-grid .homepage-featured-grid>.homepage-campaign:first-child .homepage-campaign-info h3{font-size:clamp(24px,6vw,34px)}
  .homepage-work-grid .homepage-featured-grid>.homepage-campaign:not(:first-child) .homepage-campaign-info h3{font-size:clamp(18px,4vw,28px)}
  .homepage-work-grid .homepage-featured-grid .homepage-campaign-kicker,.homepage-work-grid .homepage-featured-grid .homepage-campaign-link,.homepage-work-grid .homepage-featured-grid .homepage-collaboration-credit{display:none}
