@@ -41,7 +41,7 @@ function InstagramConcept() {
       <div className="ma-ig-art ma-ig-art-1"><Photo index={1}/><span>EVERY DETAIL TELLS A STORY.</span></div>
       <div className="ma-ig-shop"><span>Learn more</span><span>›</span></div>
       <div className="ma-ig-actions"><Icon name="heart"/><Icon name="comment"/><Icon name="send"/><Icon name="save"/></div>
-      <div className="ma-ig-caption"><p><b>Grandpa Cole’s Watch</b> Purposefully formulated.<br/>A closer look at a watch with a story.</p><span>Explore the details.</span></div>
+      <div className="ma-ig-caption"><p><b>Grandpa Cole’s Watch</b> Every detail tells a story.<br/>A closer look at a watch with a story.</p><span>Explore the details.</span></div>
       <div className="ma-ig-comment"><i/>Add a comment…</div>
       <div className="ma-ig-bottom"><Icon name="home"/><Icon name="search"/><Icon name="plus"/><Icon name="reels"/><i/></div>
       <div className="ma-ig-homebar"/>
