@@ -1,0 +1,33 @@
+.cw-concept{background:#15120f;border-color:#40362c;color:#f5eee3}
+.cw-concept .ma-wordmark{font-family:Georgia,'Times New Roman',serif;letter-spacing:.06em;font-weight:400}
+.cw-concept .ma-wordmark>span{font-family:'Jost',sans-serif;letter-spacing:.36em}
+.cw-concept .ma-concept-credit{color:#b3a18c}
+.cw-concept .ma-ig-avatar{background:#d8c2a3;color:#302319}
+.cw-concept .ma-ig-art{height:auto;aspect-ratio:1/1;background:#000}
+.cw-concept .ma-ig-art img{width:100%;height:100%;object-fit:cover;object-position:61% center}
+.cw-concept .ma-ig-art>span{top:auto;bottom:2.8cqw;color:#f0e1cb;font-size:1.05cqw;letter-spacing:.1em}
+.cw-concept .ma-ig-shop{background:#dbc5a6;color:#21190f}
+.cw-concept.ma-product{background:#100e0c}
+.cw-concept .ma-product-nav{border-color:#3e3328}
+.cw-concept .ma-product-crumb,.cw-concept .ma-product-photo-note,.cw-concept .ma-product-supplement{color:#baa58b}
+.cw-concept .ma-product-main-photo,.cw-concept .ma-product-thumbnails img{aspect-ratio:3/2}
+.cw-concept .ma-product-main-photo{border-color:#342b22}
+.cw-concept .ma-product-thumbnails button{background:#17120f;border-color:#4a3c2d;color:#c6b397}
+.cw-concept .ma-product-thumbnails button[aria-pressed=true]{border-color:#dcc29b;color:#fff4e2}
+.cw-concept .ma-product-kicker{color:#cdb18a}
+.cw-concept .ma-product-info h4{font-family:Georgia,'Times New Roman',serif;letter-spacing:.035em;line-height:1.08}
+.cw-concept .ma-product-description{color:#c5bbae}
+.cw-concept .ma-product-purchase{background:#241d16;border-color:#68523a}
+.cw-concept .ma-product-radio{background:#d6b78b;border-color:#d6b78b;box-shadow:inset 0 0 0 .25cqw #241d16}
+.cw-concept .ma-product-purchase small{color:#c6ae8d}
+.cw-concept .ma-product-cta{background:#d2b38a;color:#21180f}
+.cw-concept .ma-product-detail,.cw-concept .ma-product-footer{border-color:#3d3023}
+.cw-concept .ma-product-detail ul,.cw-concept .ma-product-footer{color:#bdab92}
+.cw-concept .ma-product-detail li:before{color:#d2b38a}
+.cw-concept .ma-sidebar-ad{border-color:#725a3f}
+.cw-concept .ma-sidebar-copy h4{font-family:Georgia,'Times New Roman',serif;font-size:4.8cqw;letter-spacing:0;line-height:1.08}
+.cw-concept .ma-sidebar-copy p{color:#d5bb95}
+.cw-concept .ma-sidebar-photo{object-fit:cover;object-position:58% center;height:43cqw;top:28cqw}
+.cw-concept .ma-sidebar-action>span{background:#d2b38a;color:#21180f}
+.cw-concept .ma-sidebar-action small{color:#bda789}
+.cw-concept button:focus-visible{outline:2px solid #f4d5a8;outline-offset:3px}

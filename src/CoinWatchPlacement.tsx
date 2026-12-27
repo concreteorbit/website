@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import { projects } from './projectData';
+import './mt-angel-placements.css';
+import './coin-watch-placements.css';
+
+export type CoinWatchFormat = 'instagram' | 'product' | 'sidebar';
+const photographs = projects.find(project => project.slug === 'grandpa-coles-coin-watch')!.gallery;
+const photoNames = ['Hero 01', 'Slight macro', 'Alternate hero'];
+
+function Photo({ index, className = '' }: { index: number; className?: string }) {
+  const image = photographs[index];
+  return <img className={className} src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async"/>;
+}
+
+function Icon({ name }: { name: 'heart' | 'comment' | 'send' | 'save' | 'home' | 'search' | 'plus' | 'reels' | 'bag' }) {
+  const paths = {
+    heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>,
+    comment: <path d="M21 11.5a9 9 0 1 0-4.5 7.8L22 21l-1.7-5.5a9 9 0 0 0 .7-4Z"/>,
+    send: <path d="m22 2-7 20-4-9-9-4Z M22 2 11 13"/>,
+    save: <path d="M5 3h14v19l-7-5-7 5Z"/>,
+    home: <path d="m3 10 9-8 9 8v12h-7v-8h-4v8H3Z"/>,
+    search: <><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></>,
+    plus: <><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7v10M7 12h10"/></>,
+    reels: <><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 10 6 4-6 4Z M3 8h18 M8 3l3 5 M15 3l3 5"/></>,
+    bag: <path d="M5 7h14l1 15H4L5 7Z M8 8V6a4 4 0 0 1 8 0v2"/>,
+  };
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+
+function Wordmark() {
+  return <div className="ma-wordmark">GRANDPA COLE’S<span>COIN WATCH</span></div>;
+}
+
+function InstagramConcept() {
+  return <div className="ma-concept cw-concept ma-instagram" aria-label="Grandpa Cole’s Watch Instagram ad concepts">
+    <div className="ma-ig-stage"><div className="ma-phone"><div className="ma-phone-screen">
+      <div className="ma-phone-notch"/>
+      <div className="ma-ig-status"><span>9:41</span><span aria-hidden="true">▴▴▴ &nbsp; ▰</span></div>
+      <div className="ma-ig-app"><span>Instagram</span><Icon name="heart"/><Icon name="send"/></div>
+      <div className="ma-ig-account"><span className="ma-ig-avatar">GC</span><div><b>Grandpa Cole’s Watch</b><small>Sponsored</small></div><span className="ma-ig-more">•••</span></div>
+      <div className="ma-ig-art ma-ig-art-1"><Photo index={1}/><span>EVERY DETAIL TELLS A STORY.</span></div>
+      <div className="ma-ig-shop"><span>Learn more</span><span>›</span></div>
+      <div className="ma-ig-actions"><Icon name="heart"/><Icon name="comment"/><Icon name="send"/><Icon name="save"/></div>
+      <div className="ma-ig-caption"><p><b>Grandpa Cole’s Watch</b> Purposefully formulated.<br/>A closer look at a watch with a story.</p><span>Explore the details.</span></div>
+      <div className="ma-ig-comment"><i/>Add a comment…</div>
+      <div className="ma-ig-bottom"><Icon name="home"/><Icon name="search"/><Icon name="plus"/><Icon name="reels"/><i/></div>
+      <div className="ma-ig-homebar"/>
+    </div></div></div>
+    <p className="ma-concept-credit">CONCRETE ORBIT — INSTAGRAM AD CONCEPT</p>
+  </div>;
+}
+
+function ProductConcept() {
+  const [selected, setSelected] = useState(0);
+  return <div className="ma-concept cw-concept ma-product" aria-label="Grandpa Cole’s coin watch product page concept">
+    <div className="ma-browser-bar"><span aria-hidden="true">● ● ●</span><span>COLLECTION / COIN WATCH</span><span>↗</span></div>
+    <div className="ma-product-nav"><span>COLLECTION</span><Wordmark/><span className="ma-product-utilities"><Icon name="search"/><Icon name="bag"/></span></div>
+    <div className="ma-product-crumb">COLLECTION &nbsp; / &nbsp; COIN WATCH</div>
+    <div className="ma-product-layout">
+      <div className="ma-product-photos"><Photo index={selected} className="ma-product-main-photo"/><div className="ma-product-thumbnails" role="group" aria-label="Product page photograph versions">{photoNames.map((name, index) => <button key={name} type="button" aria-label={`Show ${name.toLowerCase()} photograph`} aria-pressed={selected === index} onClick={() => setSelected(index)}><Photo index={index}/><span>{name}</span></button>)}</div><div className="ma-product-photo-note"><span>A STORY IN EVERY DETAIL.</span><span>01 — 03</span></div></div>
+      <div className="ma-product-info"><p className="ma-product-kicker">GRANDPA COLE’S WATCH</p><h4>COIN<br/>WATCH</h4><p className="ma-product-tagline">EVERY DETAIL TELLS A STORY.</p><p className="ma-product-description">A sculpted coin dial, dark hands and a softly aged finish.<br/>Explore the full watch, then look closer at its intricate relief.</p><div className="ma-product-purchase"><span className="ma-product-radio"/><span>COIN DIAL</span><small>THREE VIEWS</small></div><div className="ma-product-buy"><span className="ma-product-cta">ENQUIRE ABOUT THIS PIECE <span>→</span></span></div><p className="ma-product-supplement">PERSONAL COLLECTION · CONCEPT PAGE</p><div className="ma-product-detail"><span>IN THE DETAILS <span>−</span></span><ul><li>SCULPTED COIN DIAL</li><li>DARK WATCH HANDS</li><li>TEXTURED METAL BRACELET</li></ul></div><div className="ma-product-detail"><span>THE FULL WATCH <span>+</span></span></div><div className="ma-product-detail"><span>A CLOSER LOOK <span>+</span></span></div></div>
+    </div>
+    <div className="ma-product-footer"><span>CONCRETE ORBIT — PRODUCT PAGE CONCEPT</span><span>ORIGINAL PHOTOGRAPHS · ILLUSTRATIVE LAYOUT</span></div>
+  </div>;
+}
+
+function SidebarConcept() {
+  return <div className="ma-concept cw-concept ma-sidebar" aria-label="Grandpa Cole’s coin watch display and retargeting ad concept"><div className="ma-sidebar-stage"><div className="ma-sidebar-ad"><div className="ma-sidebar-copy"><Wordmark/><h4>TIME.<br/>WITH A STORY.</h4><p>COIN WATCH</p></div><Photo index={0} className="ma-sidebar-photo"/><div className="ma-sidebar-action"><span>EXPLORE THE DETAILS <span>→</span></span><small>GRANDPA COLE’S WATCH</small></div></div></div><p className="ma-concept-credit">CONCRETE ORBIT — DISPLAY AD CONCEPT</p></div>;
+}
+
+export default function CoinWatchPlacement({ format }: { format: CoinWatchFormat }) {
+  if (format === 'instagram') return <InstagramConcept/>;
+  if (format === 'product') return <ProductConcept/>;
+  return <SidebarConcept/>;
+}

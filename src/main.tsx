@@ -40,7 +40,7 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
   const project = selection.project;
   return <article className={`homepage-campaign homepage-campaign-${selection.slug} homepage-campaign-full homepage-campaign-${selection.size}`}>
     <a className="homepage-campaign-stage" href={`/work/${selection.slug}`} aria-label={`View ${selection.title} ${selection.subtitle} campaign`} style={{ '--campaign-ratio': `${image.width} / ${image.height}` } as React.CSSProperties}>
-      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={['mt-angel-joint-solution', 'kinu-m47'].includes(selection.slug) ? '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 1600px, 92vw' : '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 782px, calc(46vw - 16px)'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
+      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47'].includes(selection.slug) ? '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 1600px, 92vw' : '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 782px, calc(46vw - 16px)'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
       <div className="homepage-campaign-info">
         <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span>
         <h3>{selection.title}</h3>
@@ -234,6 +234,7 @@ function photoTypeLabel(src: string) {
   if (name.includes('kinu-m47-macro-')) return 'MACRO';
   if (name.includes('kinu-revised-final-macro-')) return 'MACRO';
   if (name.includes('kinu-corrected-macro-')) return 'MACRO';
+  if (name.includes('coin-watch-alternate-hero')) return 'ALTERNATE HERO';
   if (name.includes('extreme-macro')) return 'EXTREME MACRO';
   if (name.includes('slight-macro')) return 'SLIGHT MACRO';
   if (name.includes('hero-copy') || name.includes('copy-space') || name.includes('copyspace')) return 'HERO + COPY SPACE';
@@ -253,7 +254,7 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  const hasStory = ['mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'playstation-5', 'kinu-m47'].includes(project.slug);
+  const hasStory = ['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'playstation-5', 'kinu-m47'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);
