@@ -1670,9 +1670,9 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 
 /* Keep photography comfortably within the page and viewport on every campaign. */
 .compact-project .campaign-gallery,
-.compact-project .campaign-credits{width:100%;max-width:1080px;margin-inline:auto}
-.compact-project .campaign-photo-lead{width:min(100%,960px);margin-inline:auto}
-.compact-project .campaign-photo .portfolio-image{max-height:60svh;object-fit:contain}
+.compact-project .campaign-credits{width:86%;max-width:1040px;margin-inline:auto}
+.compact-project .campaign-photo-lead{width:min(100%,800px);margin-inline:auto}
+.compact-project .campaign-photo .portfolio-image{max-height:50svh;object-fit:contain}
 .homepage-work-grid .homepage-campaign-list{width:min(88%,1120px)}
 .homepage-work-grid .homepage-campaign-list>.homepage-campaign .homepage-campaign-stage{max-height:min(52svh,540px)}
 .homepage-work-grid .homepage-campaign-list>.homepage-campaign .homepage-campaign-image{object-fit:contain!important}
