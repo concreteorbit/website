@@ -13,7 +13,7 @@ type HomepageSelection = {
 
 // Featured campaigns lead; the remaining work forms the compact grid.
 const homepageSelections: HomepageSelection[] = [
-  { slug: 'grandpa-coles-coin-watch', title: 'GRANDPA COLE’S WATCH', subtitle: 'Coin Watch', size: 'feature', alt: 'Grandpa Cole’s coin watch in warm directional light against black.', stateLabel: 'HERO 01' },
+  { slug: 'grandpa-coles-coin-watch', title: 'MORGAN DOLLAR WATCH', subtitle: 'Coin Watch', size: 'feature', alt: 'Morgan dollar coin watch in warm directional light against black.', stateLabel: 'HERO 01' },
   { slug: 'mt-angel-joint-solution', title: 'MT ANGEL', subtitle: 'Joint Solution', size: 'feature', alt: 'Mt. Angel Joint Solution bottle in cool directional light against black.', stateLabel: 'HERO' },
   { slug: 'kinu-m47', title: 'KINU M47', subtitle: 'Hand Grinder', size: 'feature', alt: 'Extreme macro of the printed KINU wordmark and emblem on brushed steel.', imageIndex: 1, stateLabel: 'LOGO MACRO' },
   { slug: 'imarais-rise', title: 'IMARAIS', subtitle: 'RISE / IMARAIS BEAUTY', size: 'feature', alt: 'Macro photograph of the IMARAIS BEAUTY RISE pouch in deep red light.', stateLabel: 'MACRO' },

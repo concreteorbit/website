@@ -28,20 +28,20 @@ function Icon({ name }: { name: 'heart' | 'comment' | 'send' | 'save' | 'home' |
 }
 
 function Wordmark() {
-  return <div className="ma-wordmark">GRANDPA COLE’S<span>COIN WATCH</span></div>;
+  return <div className="ma-wordmark">MORGAN DOLLAR<span>COIN WATCH</span></div>;
 }
 
 function InstagramConcept() {
-  return <div className="ma-concept cw-concept ma-instagram" aria-label="Grandpa Cole’s Watch Instagram ad concepts">
+  return <div className="ma-concept cw-concept ma-instagram" aria-label="Morgan Dollar Watch Instagram ad concepts">
     <div className="ma-ig-stage"><div className="ma-phone"><div className="ma-phone-screen">
       <div className="ma-phone-notch"/>
       <div className="ma-ig-status"><span>9:41</span><span aria-hidden="true">▴▴▴ &nbsp; ▰</span></div>
       <div className="ma-ig-app"><span>Instagram</span><Icon name="heart"/><Icon name="send"/></div>
-      <div className="ma-ig-account"><span className="ma-ig-avatar">GC</span><div><b>Grandpa Cole’s Watch</b><small>Sponsored</small></div><span className="ma-ig-more">•••</span></div>
+      <div className="ma-ig-account"><span className="ma-ig-avatar">MD</span><div><b>Morgan Dollar Watch</b><small>Sponsored</small></div><span className="ma-ig-more">•••</span></div>
       <div className="ma-ig-art ma-ig-art-1"><Photo index={1}/><span>EVERY DETAIL TELLS A STORY.</span></div>
       <div className="ma-ig-shop"><span>Learn more</span><span>›</span></div>
       <div className="ma-ig-actions"><Icon name="heart"/><Icon name="comment"/><Icon name="send"/><Icon name="save"/></div>
-      <div className="ma-ig-caption"><p><b>Grandpa Cole’s Watch</b> Every detail tells a story.<br/>A closer look at a watch with a story.</p><span>Explore the details.</span></div>
+      <div className="ma-ig-caption"><p><b>Morgan Dollar Watch</b> Every detail tells a story.<br/>A closer look at a watch with a story.</p><span>Explore the details.</span></div>
       <div className="ma-ig-comment"><i/>Add a comment…</div>
       <div className="ma-ig-bottom"><Icon name="home"/><Icon name="search"/><Icon name="plus"/><Icon name="reels"/><i/></div>
       <div className="ma-ig-homebar"/>
@@ -52,20 +52,20 @@ function InstagramConcept() {
 
 function ProductConcept() {
   const [selected, setSelected] = useState(0);
-  return <div className="ma-concept cw-concept ma-product" aria-label="Grandpa Cole’s coin watch product page concept">
+  return <div className="ma-concept cw-concept ma-product" aria-label="Morgan dollar coin watch product page concept">
     <div className="ma-browser-bar"><span aria-hidden="true">● ● ●</span><span>COLLECTION / COIN WATCH</span><span>↗</span></div>
     <div className="ma-product-nav"><span>COLLECTION</span><Wordmark/><span className="ma-product-utilities"><Icon name="search"/><Icon name="bag"/></span></div>
     <div className="ma-product-crumb">COLLECTION &nbsp; / &nbsp; COIN WATCH</div>
     <div className="ma-product-layout">
       <div className="ma-product-photos"><Photo index={selected} className="ma-product-main-photo"/><div className="ma-product-thumbnails" role="group" aria-label="Product page photograph versions">{photoNames.map((name, index) => <button key={name} type="button" aria-label={`Show ${name.toLowerCase()} photograph`} aria-pressed={selected === index} onClick={() => setSelected(index)}><Photo index={index}/><span>{name}</span></button>)}</div><div className="ma-product-photo-note"><span>A STORY IN EVERY DETAIL.</span><span>01 — 03</span></div></div>
-      <div className="ma-product-info"><p className="ma-product-kicker">GRANDPA COLE’S WATCH</p><h4>COIN<br/>WATCH</h4><p className="ma-product-tagline">EVERY DETAIL TELLS A STORY.</p><p className="ma-product-description">A sculpted coin dial, dark hands and a softly aged finish.<br/>Explore the full watch, then look closer at its intricate relief.</p><div className="ma-product-purchase"><span className="ma-product-radio"/><span>COIN DIAL</span><small>THREE VIEWS</small></div><div className="ma-product-buy"><span className="ma-product-cta">ENQUIRE ABOUT THIS PIECE <span>→</span></span></div><p className="ma-product-supplement">PERSONAL COLLECTION · CONCEPT PAGE</p><div className="ma-product-detail"><span>IN THE DETAILS <span>−</span></span><ul><li>SCULPTED COIN DIAL</li><li>DARK WATCH HANDS</li><li>TEXTURED METAL BRACELET</li></ul></div><div className="ma-product-detail"><span>THE FULL WATCH <span>+</span></span></div><div className="ma-product-detail"><span>A CLOSER LOOK <span>+</span></span></div></div>
+      <div className="ma-product-info"><p className="ma-product-kicker">MORGAN DOLLAR WATCH</p><h4>COIN<br/>WATCH</h4><p className="ma-product-tagline">EVERY DETAIL TELLS A STORY.</p><p className="ma-product-description">A sculpted coin dial, dark hands and a softly aged finish.<br/>Explore the full watch, then look closer at its intricate relief.</p><div className="ma-product-purchase"><span className="ma-product-radio"/><span>COIN DIAL</span><small>THREE VIEWS</small></div><div className="ma-product-buy"><span className="ma-product-cta">ENQUIRE ABOUT THIS PIECE <span>→</span></span></div><p className="ma-product-supplement">PERSONAL COLLECTION · CONCEPT PAGE</p><div className="ma-product-detail"><span>IN THE DETAILS <span>−</span></span><ul><li>SCULPTED COIN DIAL</li><li>DARK WATCH HANDS</li><li>TEXTURED METAL BRACELET</li></ul></div><div className="ma-product-detail"><span>THE FULL WATCH <span>+</span></span></div><div className="ma-product-detail"><span>A CLOSER LOOK <span>+</span></span></div></div>
     </div>
     <div className="ma-product-footer"><span>CONCRETE ORBIT — PRODUCT PAGE CONCEPT</span><span>ORIGINAL PHOTOGRAPHS · ILLUSTRATIVE LAYOUT</span></div>
   </div>;
 }
 
 function SidebarConcept() {
-  return <div className="ma-concept cw-concept ma-sidebar" aria-label="Grandpa Cole’s coin watch display and retargeting ad concept"><div className="ma-sidebar-stage"><div className="ma-sidebar-ad"><div className="ma-sidebar-copy"><Wordmark/><h4>TIME.<br/>WITH A STORY.</h4><p>COIN WATCH</p></div><Photo index={0} className="ma-sidebar-photo"/><div className="ma-sidebar-action"><span>EXPLORE THE DETAILS <span>→</span></span><small>GRANDPA COLE’S WATCH</small></div></div></div><p className="ma-concept-credit">CONCRETE ORBIT — DISPLAY AD CONCEPT</p></div>;
+  return <div className="ma-concept cw-concept ma-sidebar" aria-label="Morgan dollar coin watch display and retargeting ad concept"><div className="ma-sidebar-stage"><div className="ma-sidebar-ad"><div className="ma-sidebar-copy"><Wordmark/><h4>TIME.<br/>WITH A STORY.</h4><p>COIN WATCH</p></div><Photo index={0} className="ma-sidebar-photo"/><div className="ma-sidebar-action"><span>EXPLORE THE DETAILS <span>→</span></span><small>MORGAN DOLLAR WATCH</small></div></div></div><p className="ma-concept-credit">CONCRETE ORBIT — DISPLAY AD CONCEPT</p></div>;
 }
 
 export default function CoinWatchPlacement({ format }: { format: CoinWatchFormat }) {

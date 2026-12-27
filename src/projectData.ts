@@ -279,14 +279,14 @@ const mtAngelImages: PortfolioImage[] = [
 ];
 
 const coinWatchImages: PortfolioImage[] = [
-  { src: '/images/projects/coin-watch-hero-01-full.webp', width: 6000, height: 4000, alt: 'Grandpa Cole’s coin watch and metal bracelet in warm directional light against black.' },
-  { src: '/images/projects/coin-watch-slight-macro-02-full.jpg', width: 5232, height: 3488, alt: 'Close-up of the sculpted coin dial and dark hands on Grandpa Cole’s watch.' },
-  { src: '/images/projects/coin-watch-alternate-hero-03-full.webp', width: 6000, height: 4000, alt: 'Alternate hero view of Grandpa Cole’s coin watch, showing the full dial and bracelet.' },
+  { src: '/images/projects/coin-watch-hero-01-full.webp', width: 6000, height: 4000, alt: 'Morgan dollar coin watch and metal bracelet in warm directional light against black.' },
+  { src: '/images/projects/coin-watch-slight-macro-02-full.jpg', width: 5232, height: 3488, alt: 'Close-up of the sculpted coin dial and dark hands on the Morgan dollar watch.' },
+  { src: '/images/projects/coin-watch-alternate-hero-03-full.webp', width: 6000, height: 4000, alt: 'Alternate hero view of Morgan dollar coin watch, showing the full dial and bracelet.' },
 ];
 
 export const projects: Project[] = [
   {
-    slug: 'grandpa-coles-coin-watch', name: 'GRANDPA COLE’S WATCH', brand: 'Coin Watch',
+    slug: 'grandpa-coles-coin-watch', name: 'MORGAN DOLLAR WATCH', brand: 'Coin Watch',
     tone: 'slate', socialHandle: '', services: ['Creative Direction', 'Photography', 'Image Finishing'],
     deliverables: 'Hero 01 · Slight macro · Alternate hero', cover: coinWatchImages[0], gallery: coinWatchImages,
   },

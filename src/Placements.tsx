@@ -494,7 +494,7 @@ function coreExamples(items: PlacementExample[]): PlacementExample[] {
 }
 
 export const campaigns = [
-  { id: 'coin-watch', brand: 'Grandpa Cole’s Watch', product: 'Coin Watch', href: '/work/grandpa-coles-coin-watch', examples: coinWatchExamples },
+  { id: 'coin-watch', brand: 'Morgan Dollar Watch', product: 'Coin Watch', href: '/work/grandpa-coles-coin-watch', examples: coinWatchExamples },
   { id: 'mt-angel', brand: 'MT ANGEL', product: 'Joint Solution', href: '/work/mt-angel-joint-solution', examples: mtAngelExamples },
   { id: 'trace', brand: 'Trace', product: 'Magnesium Glycinate', href: '/work/trace-magnesium-glycinate', examples },
   { id: 'neuro', brand: 'Neuro', product: 'Sleep & Recharge', href: '/work/neuro-sleep-recharge', examples: neuroExamples },
