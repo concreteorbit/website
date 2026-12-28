@@ -56,8 +56,7 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
 function Work() {
   return <section id="work" className="work section-pad curated-work homepage-work-grid">
     <div className="section-heading homepage-intro"><h1>Cinematic product photography.</h1></div>
-    <div className="homepage-featured-grid" aria-label="Featured campaigns">{selectedWork.slice(0, 3).map((selection, i) => <HomepageCampaign selection={selection} index={i} key={selection.slug}/>)}</div>
-    <div className="homepage-campaign-list">{selectedWork.slice(3).map((selection, i) => <HomepageCampaign selection={selection} index={i + 3} key={selection.slug}/>)}</div><a className="home-placements-link" href="/placements"><strong>See the images in context.</strong><span>Explore placements ↗</span></a>
+    <div className="homepage-campaign-list">{selectedWork.filter(selection => selection.size === 'feature').map((selection, i) => <HomepageCampaign selection={selection} index={i} key={selection.slug}/>)}</div><a className="home-placements-link" href="/placements"><strong>See the images in context.</strong><span>Explore placements ↗</span></a>
   </section>;
 }
 const studioMoments = [
@@ -260,7 +259,7 @@ function ProjectPage({ project }: { project: Project }) {
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);
   return <>
-  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}`}>
+  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
     <a className="back-link" href="/#work"><Arrow direction="left"/> PROJECT INDEX</a>
     <div className="detail-heading"><h1>{project.name}</h1><p>{project.brand}</p></div>
     {project.collaboration ? <div className="project-collaboration">
