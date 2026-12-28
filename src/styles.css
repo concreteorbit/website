@@ -1706,3 +1706,37 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .project-grandpa-coles-coin-watch.campaign-grid-featured .campaign-photo-lead{aspect-ratio:3/2}
  .campaign-grid-featured .campaign-photo-medium{grid-column:span 1;aspect-ratio:16/10}
 }
+
+/* Homepage hierarchy: three featured campaigns, followed by four substantial smaller cards. */
+.homepage-lead-campaigns,.homepage-more-campaigns{width:calc(100% - 32px);margin-inline:auto;display:grid;gap:14px}
+.homepage-lead-campaigns{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));height:min(50vw,calc(100svh - 170px));min-height:420px;margin-bottom:24px}
+.homepage-lead-campaigns>.homepage-campaign:first-child{grid-column:1;grid-row:1/3}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(2){grid-column:2;grid-row:1}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(3){grid-column:2;grid-row:2}
+.homepage-more-campaigns{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-height:0}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-stage{height:100%;min-height:0!important;max-height:none;aspect-ratio:auto!important}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain!important;object-position:center}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-info{position:absolute;z-index:3;left:24px;right:24px;top:auto;bottom:24px;width:auto;padding:0;transform:none}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-stage::after{display:block;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 62%)}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:first-child .homepage-campaign-info h3{font-size:clamp(30px,4vw,64px)}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:not(:first-child) .homepage-campaign-info h3{font-size:clamp(24px,2.5vw,40px)}
+.homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:13px;margin-top:8px}
+.homepage-work-grid .homepage-more-campaigns>.homepage-campaign{grid-column:auto;grid-row:auto;aspect-ratio:4/3;height:auto}
+.homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info{left:18px;right:18px;bottom:18px}
+.homepage-work-grid .homepage-more-campaigns .homepage-campaign-info h3{font-size:clamp(18px,1.8vw,28px);line-height:1.1;margin:0 0 7px}
+.homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:clamp(11px,1.05vw,15px)}
+.homepage-work-grid .homepage-more-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-more-campaigns .homepage-campaign-link{display:none}
+@media(max-width:900px){
+ .homepage-lead-campaigns,.homepage-more-campaigns{width:calc(100% - 24px);gap:14px}
+ .homepage-lead-campaigns{height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:auto}
+ .homepage-lead-campaigns>.homepage-campaign:nth-child(n){grid-column:1;grid-row:auto}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-stage{height:auto;aspect-ratio:16/9!important}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:first-child .homepage-campaign-stage{aspect-ratio:3/2!important}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:20px;right:20px;bottom:20px}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(25px,5.5vw,42px)}
+ .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-link{display:none}
+ .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:12px}
+ .homepage-work-grid .homepage-more-campaigns .homepage-campaign-info h3{font-size:clamp(18px,3.8vw,26px)}
+ .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:11px}
+}

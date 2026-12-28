@@ -56,7 +56,8 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
 function Work() {
   return <section id="work" className="work section-pad curated-work homepage-work-grid">
     <div className="section-heading homepage-intro"><h1>Cinematic product photography.</h1></div>
-    <div className="homepage-campaign-list">{selectedWork.filter(selection => selection.size === 'feature').map((selection, i) => <HomepageCampaign selection={selection} index={i} key={selection.slug}/>)}</div><a className="home-placements-link" href="/placements"><strong>See the images in context.</strong><span>Explore placements ↗</span></a>
+    <div className="homepage-lead-campaigns" aria-label="Featured campaigns">{selectedWork.slice(0, 3).map((selection, i) => <HomepageCampaign selection={selection} index={i} key={selection.slug}/>)}</div>
+    <div className="homepage-more-campaigns" aria-label="More selected work">{selectedWork.slice(3).map((selection, i) => <HomepageCampaign selection={selection} index={i + 3} key={selection.slug}/>)}</div><a className="home-placements-link" href="/placements"><strong>See the images in context.</strong><span>Explore placements ↗</span></a>
   </section>;
 }
 const studioMoments = [
