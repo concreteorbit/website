@@ -1689,7 +1689,8 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 /* Full-width image grids for the three leading campaign pages. */
 .compact-project.campaign-grid-featured .campaign-gallery{
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-template-rows:repeat(2,minmax(0,calc((100svh - 120px)/2)));
+  --campaign-hero-height:min(44vw,78svh);
+  grid-template-rows:repeat(2,minmax(0,calc((var(--campaign-hero-height) - var(--campaign-grid-gap))/2)));
   grid-auto-rows:minmax(0,32svh);gap:var(--campaign-grid-gap);
   width:100%;max-width:none;
 }
