@@ -1768,3 +1768,21 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:10px}
  .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Give the photographs more presence and keep the campaign labels quiet. */
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-image{object-fit:cover!important;object-position:center 55%}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:nth-child(n) .homepage-campaign-info h3{font-size:clamp(18px,1.6vw,25px);line-height:1.1;margin:0 0 6px}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:20px;right:20px;bottom:18px}
+.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:12px;line-height:1.35}
+.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:10px;line-height:1.35}
+.homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(15px,1.2vw,19px)}
+.homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:11px}
+@media(max-width:600px){
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-image{object-fit:contain!important;transform:scale(1.6);transform-origin:center 42%}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:nth-child(n) .homepage-campaign-info h3{font-size:15px;line-height:1.15}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:10px;right:10px;bottom:12px}
+ .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:10px}
+ .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:9px}
+ .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:14px}
+ .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:10px}
+}
