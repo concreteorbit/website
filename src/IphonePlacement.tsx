@@ -32,14 +32,14 @@ function Icon({ name }: { name: 'heart' | 'comment' | 'send' | 'save' | 'home' |
 function Wordmark() { return <div className="ma-wordmark">iPhone</div>; }
 
 function InstagramConcept() {
-  const [selected, setSelected] = useState(3);
+  const [selected, setSelected] = useState(2);
   return <div className="ma-concept ip-concept ma-instagram" aria-label="iPhone Instagram post concept">
-    <div className="ma-photo-switch" role="group" aria-label="iPhone Instagram photograph versions">{[3, 0].map(index => <button type="button" key={index} aria-pressed={selected === index} onClick={() => setSelected(index)}>{shotNames[index]}</button>)}</div>
+    <div className="ma-photo-switch" role="group" aria-label="iPhone Instagram photograph versions">{[2, 0].map(index => <button type="button" key={index} aria-pressed={selected === index} onClick={() => setSelected(index)}>{shotNames[index]}</button>)}</div>
     <div className="ma-ig-stage"><div className="ma-phone"><div className="ma-phone-screen">
       <div className="ma-phone-notch"/><div className="ma-ig-status"><span>9:41</span><span aria-hidden="true">▴▴▴ &nbsp; ▰</span></div>
       <div className="ma-ig-app"><span>Instagram</span><Icon name="heart"/><Icon name="send"/></div>
       <div className="ma-ig-account"><span className="ma-ig-avatar">iP</span><div><b>Apple</b><small>Sponsored</small></div><span className="ma-ig-more">•••</span></div>
-      <div className="ma-ig-art" data-shot={selected + 1}><Photo index={selected}/><span>iPhone.<br/>A closer look.</span></div>
+      <div className="ma-ig-art" data-shot={selected + 1}><Photo index={selected}/>{selected === 0 ? <span>iPhone.<br/>A closer look.</span> : null}</div>
       <div className="ma-ig-shop"><span>Learn more</span><span>›</span></div>
       <div className="ma-ig-actions"><Icon name="heart"/><Icon name="comment"/><Icon name="send"/><Icon name="save"/></div>
       <div className="ma-ig-caption"><p><b>Apple</b> A closer look at iPhone.<br/>Light. Form. Every detail.</p><span>Explore iPhone.</span></div>

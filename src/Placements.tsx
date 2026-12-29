@@ -290,9 +290,9 @@ type PlacementExample = {
 };
 
 const iphoneExamples: PlacementExample[] = [
-  { id: 'iphone-instagram', file: '', title: 'Instagram ad', detail: 'Shot 04 leads the social post, with a switch to Shot 01.', width: 1000, height: 1200, format: 'Paid social / Instagram', portrait: true, iphoneFormat: 'instagram' },
+  { id: 'iphone-instagram', file: '', title: 'Instagram ad', detail: 'Shot 03 fills the social post, with a switch to Shot 01.', width: 1000, height: 1200, format: 'Paid social / Instagram', portrait: true, iphoneFormat: 'instagram' },
   { id: 'iphone-product-page', file: '', title: 'Product page', detail: 'Explore shots 01, 04, 03 and 02 in an interactive product gallery.', width: 1600, height: 1080, format: 'E-commerce / Product detail', iphoneFormat: 'product' },
-  { id: 'iphone-sidebar', file: '', title: 'Display / retargeting ad', detail: 'Shot 01 anchors a focused vertical sidebar ad.', width: 1000, height: 1000, format: 'Display / Retargeting concept', portrait: true, iphoneFormat: 'sidebar' },
+  { id: 'iphone-sidebar', file: '', title: 'Display / retargeting ad', detail: 'Shot 01 fills a 9:16 photograph within the sidebar ad.', width: 1000, height: 1000, format: 'Display / Retargeting concept', portrait: true, iphoneFormat: 'sidebar' },
 ];
 
 const coinWatchExamples: PlacementExample[] = [
