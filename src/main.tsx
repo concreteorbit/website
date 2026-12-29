@@ -40,7 +40,7 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
   const project = selection.project;
   return <article className={`homepage-campaign homepage-campaign-${selection.slug} homepage-campaign-full homepage-campaign-${selection.size}`}>
     <a className="homepage-campaign-stage" href={`/work/${selection.slug}`} aria-label={`View ${selection.title} ${selection.subtitle} campaign`} style={{ '--campaign-ratio': `${image.width} / ${image.height}` } as React.CSSProperties}>
-      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47'].includes(selection.slug) ? '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 1600px, 92vw' : '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 782px, calc(46vw - 16px)'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
+      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={['iphone', 'grandpa-coles-coin-watch', 'kinu-m47'].includes(selection.slug) ? '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 1600px, 92vw' : '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 782px, calc(46vw - 16px)'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
       <div className="homepage-campaign-info">
         <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span>
         <h3>{selection.title}</h3>
@@ -205,6 +205,11 @@ function CampaignApplications({ project }: { project: Project }) {
 }
 
 function photoTypeLabel(src: string) {
+  if (src.includes('iphone-hero-01')) return 'REAR HERO';
+  if (src.includes('iphone-wide-hero-02')) return 'WIDE HERO';
+  if (src.includes('iphone-front-hero-05')) return 'FRONT HERO';
+  if (src.includes('iphone-front-macro-06')) return 'FRONT DETAIL';
+
   const name = src.toLowerCase();
   if (name.includes('seed-pm02-color-matched-macro')) return 'MACRO';
   if (name.includes('neuro-sleep-recharge-final-macro')) return 'MACRO';
@@ -214,12 +219,6 @@ function photoTypeLabel(src: string) {
   if (name.includes('seed-pm02-label-extreme')) return 'PM-02 / EXTREME MACRO';
   if (name.includes('seed-pm02-box-hero')) return 'PACKAGING / HERO';
   if (name.includes('seed-pm02-box-macro')) return 'PACKAGING / MACRO';
-  if (name.includes('ps5-controller-buttons-macro')) return 'CONTROLLER / BUTTON MACRO';
-  if (name.includes('ps5-console-hero')) return 'CONSOLE / HERO';
-  if (name.includes('ps5-console-logo-macro')) return 'CONSOLE / LOGO MACRO';
-  if (name.includes('ps5-console-upper-slight-macro')) return 'CONSOLE / UPPER DETAIL';
-  if (name.includes('ps5-controller-hero')) return 'CONTROLLER / HERO';
-  if (name.includes('ps5-controller-trigger-macro')) return 'CONTROLLER / TRIGGER MACRO';
   if (name.includes('hoka-locked-back-hero')) return 'OPPOSITE-SIDE HERO';
   if (name.includes('hoka-locked-top-hero')) return 'TOP HERO';
   if (name.includes('hoka-locked-bottom-hero')) return 'OUTSOLE HERO';
@@ -255,12 +254,12 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  const hasStory = ['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'playstation-5', 'kinu-m47'].includes(project.slug);
+  const hasStory = ['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);
   return <>
-  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
+  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47', 'iphone'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
     <a className="back-link" href="/#work"><Arrow direction="left"/> PROJECT INDEX</a>
     <div className="detail-heading"><h1>{project.name}</h1><p>{project.brand}</p></div>
     {project.collaboration ? <div className="project-collaboration">

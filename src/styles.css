@@ -1667,7 +1667,6 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 .homepage-work-grid .homepage-campaign-grandpa-coles-coin-watch .homepage-campaign-image{object-fit:contain!important}
 @media(min-width:481px){.homepage-work-grid .homepage-campaign-list>.homepage-campaign-grandpa-coles-coin-watch{grid-column:1/-1}}
 @media(min-width:601px){.homepage-work-grid .homepage-campaign-list>.homepage-campaign-grandpa-coles-coin-watch .homepage-campaign-stage{height:clamp(440px,76svh,840px);aspect-ratio:auto!important}}
-
 /* Keep photography comfortably within the page and viewport on every campaign. */
 .compact-project .campaign-gallery,
 .compact-project .campaign-credits{width:86%;max-width:1040px;margin-inline:auto}
@@ -1684,8 +1683,6 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
   .homepage-work-grid .homepage-campaign-list{width:92%}
   .homepage-work-grid .homepage-campaign-list>.homepage-campaign .homepage-campaign-stage{min-height:0!important}
 }
-
-
 /* Full-width image grids for the three leading campaign pages. */
 .compact-project.campaign-grid-featured .campaign-gallery{
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
@@ -1739,4 +1736,11 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:12px}
  .homepage-work-grid .homepage-more-campaigns .homepage-campaign-info h3{font-size:clamp(18px,3.8vw,26px)}
  .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:11px}
+}
+
+/* iPhone: hero 01 leads, 02–03 support, 04–06 form the smaller detail row. */
+.project-iphone.campaign-grid-featured .campaign-gallery{grid-auto-rows:min(18vw,26svh)}
+@media(max-width:700px){
+ .project-iphone.campaign-grid-featured .campaign-gallery{grid-auto-rows:auto}
+ .project-iphone.campaign-grid-featured .campaign-photo-lead{aspect-ratio:3/2}
 }

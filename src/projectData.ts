@@ -62,30 +62,6 @@ const hokaOra = {
   backHero: {src: '/images/projects/hoka-locked-back-hero-2560.webp', srcSet: '/images/projects/hoka-locked-back-hero-800.webp 800w, /images/projects/hoka-locked-back-hero-1200.webp 1200w, /images/projects/hoka-locked-back-hero-1920.webp 1920w, /images/projects/hoka-locked-back-hero-2560.webp 2560w', width: 2560, height: 1440, alt: 'Opposite-side hero of the HOKA ORA Recovery Slide.'},
 };
 
-const ps5Images: PortfolioImage[] = [
-  {
-    "src": "/images/projects/ps5-console-hero-sony-v2-3840.webp",
-    "srcSet": "/images/projects/ps5-console-hero-sony-v2-480.webp 480w, /images/projects/ps5-console-hero-sony-v2-800.webp 800w, /images/projects/ps5-console-hero-sony-v2-1200.webp 1200w, /images/projects/ps5-console-hero-sony-v2-1920.webp 1920w, /images/projects/ps5-console-hero-sony-v2-2560.webp 2560w, /images/projects/ps5-console-hero-sony-v2-3840.webp 3840w",
-    "width": 3840,
-    "height": 2160,
-    "alt": "PlayStation 5 console emerging from black, defined by a restrained highlight and curved panels."
-  },
-  {
-    "src": "/images/projects/ps5-console-logo-macro-3840.webp",
-    "srcSet": "/images/projects/ps5-console-logo-macro-480.webp 480w, /images/projects/ps5-console-logo-macro-800.webp 800w, /images/projects/ps5-console-logo-macro-1200.webp 1200w, /images/projects/ps5-console-logo-macro-1920.webp 1920w, /images/projects/ps5-console-logo-macro-2560.webp 2560w, /images/projects/ps5-console-logo-macro-3840.webp 3840w",
-    "width": 3840,
-    "height": 2160,
-    "alt": "Close view of the PlayStation emblem cut into the textured console panel."
-  },
-  {
-    "src": "/images/projects/ps5-console-upper-slight-macro-3840.webp",
-    "srcSet": "/images/projects/ps5-console-upper-slight-macro-480.webp 480w, /images/projects/ps5-console-upper-slight-macro-800.webp 800w, /images/projects/ps5-console-upper-slight-macro-1200.webp 1200w, /images/projects/ps5-console-upper-slight-macro-1920.webp 1920w, /images/projects/ps5-console-upper-slight-macro-2560.webp 2560w, /images/projects/ps5-console-upper-slight-macro-3840.webp 3840w",
-    "width": 3840,
-    "height": 2160,
-    "alt": "Detail of the PlayStation 5 upper panels, inner body and reflective edges."
-  }
-];
-
 const seedMatchedMacro: PortfolioImage = {
   "src": "/images/projects/seed-pm02-color-matched-macro-1679.webp",
   "srcSet": "/images/projects/seed-pm02-color-matched-macro-480.webp 480w, /images/projects/seed-pm02-color-matched-macro-960.webp 960w, /images/projects/seed-pm02-color-matched-macro-1600.webp 1600w, /images/projects/seed-pm02-color-matched-macro-1679.webp 1679w",
@@ -284,7 +260,58 @@ const coinWatchImages: PortfolioImage[] = [
   { src: '/images/projects/coin-watch-alternate-hero-03-full.webp', width: 6000, height: 4000, alt: 'Alternate hero view of Morgan dollar coin watch, showing the full dial and bracelet.' },
 ];
 
+const iphoneImages: PortfolioImage[] = [
+  {
+    "src": "/images/projects/iphone-hero-01-full.jpg",
+    "srcSet": "/images/projects/iphone-hero-01-1200.webp 1200w, /images/projects/iphone-hero-01-full.jpg 6000w",
+    "width": 6000,
+    "height": 4000,
+    "alt": "Rear hero of a blue iPhone in cool directional light against black."
+  },
+  {
+    "src": "/images/projects/iphone-wide-hero-02-full.webp",
+    "srcSet": "/images/projects/iphone-wide-hero-02-1200.webp 1200w, /images/projects/iphone-wide-hero-02-full.webp 8000w",
+    "width": 8000,
+    "height": 4500,
+    "alt": "Wide rear hero of the iPhone with generous black space."
+  },
+  {
+    "src": "/images/projects/iphone-macro-03-full.webp",
+    "srcSet": "/images/projects/iphone-macro-03-1200.webp 1200w, /images/projects/iphone-macro-03-full.webp 6528w",
+    "width": 6528,
+    "height": 3672,
+    "alt": "Macro of the iPhone camera lenses and blue metal frame with open black space."
+  },
+  {
+    "src": "/images/projects/iphone-slight-macro-04-full.webp",
+    "srcSet": "/images/projects/iphone-slight-macro-04-1200.webp 1200w, /images/projects/iphone-slight-macro-04-full.webp 6528w",
+    "width": 6528,
+    "height": 3672,
+    "alt": "Angled close-up of the iPhone rear camera array against black."
+  },
+  {
+    "src": "/images/projects/iphone-front-hero-05-full.jpg",
+    "srcSet": "/images/projects/iphone-front-hero-05-1200.webp 1200w, /images/projects/iphone-front-hero-05-full.jpg 5494w",
+    "width": 5494,
+    "height": 3663,
+    "alt": "Front hero of the iPhone showing its blue lock screen and metal frame."
+  },
+  {
+    "src": "/images/projects/iphone-front-macro-06-full.webp",
+    "srcSet": "/images/projects/iphone-front-macro-06-1200.webp 1200w, /images/projects/iphone-front-macro-06-full.webp 6528w",
+    "width": 6528,
+    "height": 3672,
+    "alt": "Close-up of the iPhone front screen, camera cutout and side controls."
+  }
+];
+
 export const projects: Project[] = [
+  {
+    slug: 'iphone', name: 'iPHONE', brand: 'Apple', tone: 'slate', socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Rear hero · Wide hero · Camera macro · Angled detail · Front hero · Front detail',
+    cover: iphoneImages[0], gallery: iphoneImages,
+  },
   {
     slug: 'grandpa-coles-coin-watch', name: 'MORGAN DOLLAR WATCH', brand: 'Coin Watch',
     tone: 'slate', socialHandle: '', services: ['Creative Direction', 'Photography', 'Image Finishing'],
@@ -374,18 +401,7 @@ export const projects: Project[] = [
     cover: seedMatchedMacro,
     gallery: [seedMatchedMacro, seedTiltHero, seedPm02Images[3], seedPm02Images[5]],
   },
-  {
-    slug: 'playstation-5',
-    name: 'PLAYSTATION 5',
-    brand: 'Console',
-    tone: 'slate',
-    socialHandle: 'playstation',
-    services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Console macro · Console upper detail · Console hero',
-    cover: ps5Images[1],
-    gallery: ps5Images,
-  },
-  {
+{
     slug: 'hoka-ora-recovery-slides',
     name: 'HOKA',
     brand: 'ORA Recovery Slides',
