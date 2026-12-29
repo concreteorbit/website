@@ -42,7 +42,7 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
     <a className="homepage-campaign-stage" href={`/work/${selection.slug}`} aria-label={`View ${selection.title} ${selection.subtitle} campaign`} style={{ '--campaign-ratio': `${image.width} / ${image.height}` } as React.CSSProperties}>
       <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={index < 4 ? '(max-width: 600px) calc(50vw - 20px), 49vw' : '(max-width: 900px) 46vw, 24vw'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
       <div className="homepage-campaign-info">
-        <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span>
+        {selection.slug !== 'kinu-m47' ? <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span> : null}
         <h3>{selection.title}</h3>
         <p className="homepage-campaign-product">{selection.subtitle}</p>
         {project.collaboration ? <p className="homepage-collaboration-credit">{project.collaboration.credit}</p> : null}
