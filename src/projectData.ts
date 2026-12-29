@@ -305,7 +305,51 @@ const iphoneImages: PortfolioImage[] = [
   }
 ];
 
+const nikeImages: PortfolioImage[] = [
+  {
+    "src": "/images/projects/nike-running-shoe-hero-01-full.jpg",
+    "srcSet": "/images/projects/nike-running-shoe-hero-01-1200.webp 1200w, /images/projects/nike-running-shoe-hero-01-full.jpg 6000w",
+    "width": 6000,
+    "height": 4000,
+    "alt": "Monochrome hero of a Nike running shoe in directional light against black."
+  },
+  {
+    "src": "/images/projects/nike-running-shoe-macro-02-full.jpg",
+    "srcSet": "/images/projects/nike-running-shoe-macro-02-1200.webp 1200w, /images/projects/nike-running-shoe-macro-02-full.jpg 5440w",
+    "width": 5440,
+    "height": 3060,
+    "alt": "Macro of the Nike running shoe laces, knit upper and Swoosh."
+  },
+  {
+    "src": "/images/projects/nike-running-shoe-extreme-macro-03-full.jpg",
+    "srcSet": "/images/projects/nike-running-shoe-extreme-macro-03-1200.webp 1200w, /images/projects/nike-running-shoe-extreme-macro-03-full.jpg 5440w",
+    "width": 5440,
+    "height": 3060,
+    "alt": "Extreme macro of the Nike Swoosh and woven upper in monochrome."
+  },
+  {
+    "src": "/images/projects/nike-running-shoe-extreme-macro-heel-04-full.jpg",
+    "srcSet": "/images/projects/nike-running-shoe-extreme-macro-heel-04-1200.webp 1200w, /images/projects/nike-running-shoe-extreme-macro-heel-04-full.jpg 5440w",
+    "width": 5440,
+    "height": 3060,
+    "alt": "Extreme macro of the Nike running shoe heel knit and sculpted midsole."
+  },
+  {
+    "src": "/images/projects/nike-running-shoe-heel-macro-05-full.jpg",
+    "srcSet": "/images/projects/nike-running-shoe-heel-macro-05-1200.webp 1200w, /images/projects/nike-running-shoe-heel-macro-05-full.jpg 5440w",
+    "width": 5440,
+    "height": 3060,
+    "alt": "Monochrome heel macro showing the Nike shoe collar, knit and layered midsole."
+  }
+];
+
 export const projects: Project[] = [
+  {
+    slug: 'nike-running-shoe', name: 'NIKE', brand: 'Running Shoe', tone: 'slate', socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Hero · Macro · Extreme macro · Extreme heel macro · Heel macro',
+    cover: nikeImages[0], gallery: nikeImages,
+  },
   {
     slug: 'iphone', name: 'iPHONE', brand: 'Apple', tone: 'slate', socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],

@@ -205,6 +205,9 @@ function CampaignApplications({ project }: { project: Project }) {
 }
 
 function photoTypeLabel(src: string) {
+  if (src.includes('nike-running-shoe-extreme-macro-heel-04')) return 'EXTREME HEEL MACRO';
+  if (src.includes('nike-running-shoe-heel-macro-05')) return 'HEEL MACRO';
+  if (src.includes('nike-running-shoe-macro-02')) return 'MACRO';
   if (src.includes('iphone-hero-01')) return 'REAR HERO';
   if (src.includes('iphone-wide-hero-02')) return 'WIDE HERO';
   if (src.includes('iphone-front-hero-05')) return 'FRONT HERO';
@@ -259,7 +262,7 @@ function ProjectPage({ project }: { project: Project }) {
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);
   return <>
-  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47', 'iphone'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
+  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47', 'iphone', 'nike-running-shoe'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
     <a className="back-link" href="/#work"><Arrow direction="left"/> PROJECT INDEX</a>
     <div className="detail-heading"><h1>{project.name}</h1><p>{project.brand}</p></div>
     {project.collaboration ? <div className="project-collaboration">
