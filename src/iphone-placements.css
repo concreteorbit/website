@@ -1,0 +1,45 @@
+.ip-concept{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#101114;border-color:#303239;color:#f5f5f7}
+.ip-concept .ma-wordmark{font-family:inherit;font-weight:600;letter-spacing:-.055em;text-transform:none}
+.ip-concept .ma-concept-credit{color:#9299a5}
+.ip-concept .ma-photo-switch button[aria-pressed=true]{background:#f5f5f7;border-color:#f5f5f7;color:#17171a}
+.ip-concept .ma-ig-avatar{background:#151515;color:white}
+.ip-concept .ma-ig-art{height:auto;aspect-ratio:1/1;background:#000}
+.ip-concept .ma-ig-art img{width:100%;height:100%;object-fit:contain;object-position:center}
+.ip-concept .ma-ig-art>span{top:2.7cqw;left:2.8cqw;font-size:2cqw;font-weight:600;line-height:1.12;letter-spacing:-.045em;color:#f5f5f7}
+.ip-concept .ma-ig-shop{background:#0071e3;color:white}
+.ip-concept.ma-product{background:#09090b}
+.ip-concept .ma-product-nav{font-size:1.15cqw;letter-spacing:0;border-color:#303034}
+.ip-concept .ma-product-crumb,.ip-concept .ma-product-photo-note,.ip-concept .ma-product-supplement{color:#96969d;letter-spacing:.025em}
+.ip-concept .ma-product-main-photo{aspect-ratio:3/2;border:0}
+.ip-concept .ma-product-thumbnails{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ip-concept .ma-product-thumbnails button{background:#111114;border-color:#36363b;color:#a6a6ae;border-radius:.65cqw;overflow:hidden}
+.ip-concept .ma-product-thumbnails button[aria-pressed=true]{border-color:#69a9ed;color:#f5f5f7}
+.ip-concept .ma-product-thumbnails img{aspect-ratio:3/2}
+.ip-concept .ma-product-thumbnails span{font-size:.7cqw;letter-spacing:0;text-transform:none}
+.ip-concept .ma-product-kicker{color:#a5b8cf;letter-spacing:0}
+.ip-concept .ma-product-info h4{font-size:6cqw;font-weight:600;letter-spacing:-.055em;line-height:1}
+.ip-concept .ma-product-tagline{font-size:1.55cqw;letter-spacing:-.025em}
+.ip-concept .ma-product-description{color:#a4a4ad;letter-spacing:0;font-size:1.15cqw}
+.ip-concept .ma-product-purchase{background:#15151a;border-color:#42424a;border-radius:1cqw;letter-spacing:0}
+.ip-concept .ma-product-radio{background:#52657c;border-color:#7b94b0;box-shadow:inset 0 0 0 .25cqw #15151a}
+.ip-concept .ma-product-purchase small{color:#a4a4ad}
+.ip-concept .ma-product-cta{background:#0071e3;color:#fff;border-radius:3cqw;letter-spacing:0}
+.ip-concept .ma-product-detail{border-color:#303034;letter-spacing:0}
+.ip-concept .ma-product-detail ul{color:#a4a4ad;letter-spacing:0}
+.ip-concept .ma-product-detail li:before{color:#69a9ed}
+.ip-concept .ma-product-footer{border-color:#303034;color:#96969d}
+.ip-concept .ma-sidebar-ad{border-color:#45454b}
+.ip-concept .ma-sidebar-copy .ma-wordmark{font-size:3.4cqw}
+.ip-concept .ma-sidebar-copy h4{font-size:6.3cqw;line-height:1.02;font-weight:600;letter-spacing:-.055em}
+.ip-concept .ma-sidebar-copy p{font-size:1.3cqw;letter-spacing:0;color:#a6b5c9}
+.ip-concept .ma-sidebar-photo{object-fit:contain;object-position:center;height:39cqw;top:30cqw}
+.ip-concept .ma-sidebar-action>span{background:#0071e3;color:white;border-radius:3cqw;letter-spacing:0}
+.ip-concept .ma-sidebar-action small{color:#96969d;letter-spacing:.025em}
+.ip-concept button:focus-visible{outline:2px solid #75b5fa;outline-offset:3px}
+@container(max-width:500px){
+ .ip-concept .ma-product-info h4{font-size:12cqw}
+ .ip-concept .ma-product-tagline{font-size:3.6cqw}
+ .ip-concept .ma-product-description{font-size:2.7cqw}
+ .ip-concept .ma-product-thumbnails span{font-size:1.45cqw}
+ .ip-concept .ma-product-nav{font-size:2.4cqw}
+}
