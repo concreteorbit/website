@@ -1778,7 +1778,7 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(15px,1.2vw,19px)}
 .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:11px}
 @media(max-width:600px){
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-image{object-fit:contain!important;transform:scale(1.6);transform-origin:center 42%}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-image{object-fit:contain!important;transform:scale(1.6)!important;transform-origin:center 42%}
  .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:nth-child(n) .homepage-campaign-info h3{font-size:15px;line-height:1.15}
  .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:10px;right:10px;bottom:12px}
  .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:10px}
