@@ -40,7 +40,7 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
   const project = selection.project;
   return <article className={`homepage-campaign homepage-campaign-${selection.slug} homepage-campaign-full homepage-campaign-${selection.size}`}>
     <a className="homepage-campaign-stage" href={`/work/${selection.slug}`} aria-label={`View ${selection.title} ${selection.subtitle} campaign`} style={{ '--campaign-ratio': `${image.width} / ${image.height}` } as React.CSSProperties}>
-      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={['iphone', 'grandpa-coles-coin-watch', 'kinu-m47'].includes(selection.slug) ? '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 1600px, 92vw' : '(max-width: 600px) calc(100vw - 32px), (min-width: 1740px) 782px, calc(46vw - 16px)'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
+      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={index < 4 ? '(max-width: 600px) calc(50vw - 20px), 49vw' : '(max-width: 900px) 46vw, 24vw'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
       <div className="homepage-campaign-info">
         <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span>
         <h3>{selection.title}</h3>
@@ -56,8 +56,8 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
 function Work() {
   return <section id="work" className="work section-pad curated-work homepage-work-grid">
     <div className="section-heading homepage-intro"><h1>Cinematic product photography.</h1></div>
-    <div className="homepage-lead-campaigns" aria-label="Featured campaigns">{selectedWork.slice(0, 3).map((selection, i) => <HomepageCampaign selection={selection} index={i} key={selection.slug}/>)}</div>
-    <div className="homepage-more-campaigns" aria-label="More selected work">{selectedWork.slice(3).map((selection, i) => <HomepageCampaign selection={selection} index={i + 3} key={selection.slug}/>)}</div><a className="home-placements-link" href="/placements"><strong>See the images in context.</strong><span>Explore placements ↗</span></a>
+    <div className="homepage-lead-campaigns" aria-label="Featured campaigns">{selectedWork.slice(0, 4).map((selection, i) => <HomepageCampaign selection={selection} index={i} key={selection.slug}/>)}</div>
+    <div className="homepage-more-campaigns" aria-label="More selected work">{selectedWork.slice(4).map((selection, i) => <HomepageCampaign selection={selection} index={i + 4} key={selection.slug}/>)}</div><a className="home-placements-link" href="/placements"><strong>See the images in context.</strong><span>Explore placements ↗</span></a>
   </section>;
 }
 const studioMoments = [
@@ -257,7 +257,7 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  const hasStory = ['iphone', 'grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
+  const hasStory = ['nike-running-shoe', 'iphone', 'grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);

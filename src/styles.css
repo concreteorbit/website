@@ -1752,3 +1752,19 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .project-nike-running-shoe.campaign-grid-featured .campaign-photo-lead{aspect-ratio:3/2}
  .project-nike-running-shoe.campaign-grid-featured .campaign-paired-row:last-child .campaign-photo-medium{grid-column:span 1}
 }
+
+/* Four equally featured campaigns fill the opening frame. */
+.homepage-lead-campaigns{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:calc(100svh - 170px);min-height:440px}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(n){grid-column:auto;grid-row:auto;min-height:0}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(24px,3vw,46px)}
+.homepage-more-campaigns{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){
+ .homepage-lead-campaigns{height:calc(100svh - 150px);min-height:500px;gap:10px}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-stage{height:100%;aspect-ratio:auto!important}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:first-child .homepage-campaign-stage{aspect-ratio:auto!important}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:14px}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(19px,3.8vw,32px);line-height:1.05}
+ .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:11px}
+ .homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:10px}
+ .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
