@@ -1704,85 +1704,43 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .campaign-grid-featured .campaign-photo-medium{grid-column:span 1;aspect-ratio:16/10}
 }
 
-/* Homepage hierarchy: three featured campaigns, followed by four substantial smaller cards. */
-.homepage-lead-campaigns,.homepage-more-campaigns{width:calc(100% - 32px);margin-inline:auto;display:grid;gap:14px}
-.homepage-lead-campaigns{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));height:min(50vw,calc(100svh - 170px));min-height:420px;margin-bottom:24px}
-.homepage-lead-campaigns>.homepage-campaign:first-child{grid-column:1;grid-row:1/3}
-.homepage-lead-campaigns>.homepage-campaign:nth-child(2){grid-column:2;grid-row:1}
-.homepage-lead-campaigns>.homepage-campaign:nth-child(3){grid-column:2;grid-row:2}
-.homepage-more-campaigns{grid-template-columns:repeat(5,minmax(0,1fr));height:auto;min-height:0}
-.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-stage{height:100%;min-height:0!important;max-height:none;aspect-ratio:auto!important}
-.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain!important;object-position:center}
-.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-info{position:absolute;z-index:3;left:24px;right:24px;top:auto;bottom:24px;width:auto;padding:0;transform:none}
-.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-stage::after{display:block;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 62%)}
-.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:first-child .homepage-campaign-info h3{font-size:clamp(30px,4vw,64px)}
-.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:not(:first-child) .homepage-campaign-info h3{font-size:clamp(24px,2.5vw,40px)}
-.homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:13px;margin-top:8px}
-.homepage-work-grid .homepage-more-campaigns>.homepage-campaign{grid-column:auto;grid-row:auto;aspect-ratio:4/3;height:auto}
-.homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info{left:18px;right:18px;bottom:18px}
-.homepage-work-grid .homepage-more-campaigns .homepage-campaign-info h3{font-size:clamp(18px,1.8vw,28px);line-height:1.1;margin:0 0 7px}
-.homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:clamp(11px,1.05vw,15px)}
-.homepage-work-grid .homepage-more-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-more-campaigns .homepage-campaign-link{display:none}
-@media(max-width:900px){
- .homepage-lead-campaigns,.homepage-more-campaigns{width:calc(100% - 24px);gap:14px}
- .homepage-lead-campaigns{height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:auto}
- .homepage-lead-campaigns>.homepage-campaign:nth-child(n){grid-column:1;grid-row:auto}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-stage{height:auto;aspect-ratio:16/9!important}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:first-child .homepage-campaign-stage{aspect-ratio:3/2!important}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:20px;right:20px;bottom:20px}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(25px,5.5vw,42px)}
- .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-link{display:none}
- .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
- .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:12px}
- .homepage-work-grid .homepage-more-campaigns .homepage-campaign-info h3{font-size:clamp(18px,3.8vw,26px)}
- .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:11px}
-}
-
-/* iPhone: hero 01 leads, 02–03 support, 04–06 form the smaller detail row. */
-.project-iphone.campaign-grid-featured .campaign-gallery{grid-auto-rows:min(18vw,26svh)}
-@media(max-width:700px){
- .project-iphone.campaign-grid-featured .campaign-gallery{grid-auto-rows:auto}
- .project-iphone.campaign-grid-featured .campaign-photo-lead{aspect-ratio:3/2}
-}
-
-.project-nike-running-shoe.campaign-grid-featured .campaign-gallery{grid-auto-rows:min(18vw,26svh)}
+/* Campaign gallery detail rows. */
+.project-iphone.campaign-grid-featured .campaign-gallery,.project-nike-running-shoe.campaign-grid-featured .campaign-gallery{grid-auto-rows:min(18vw,26svh)}
 .project-nike-running-shoe.campaign-grid-featured .campaign-paired-row:last-child .campaign-photo-medium{grid-column:span 6}
 @media(max-width:700px){
- .project-nike-running-shoe.campaign-grid-featured .campaign-gallery{grid-auto-rows:auto}
- .project-nike-running-shoe.campaign-grid-featured .campaign-photo-lead{aspect-ratio:3/2}
+ .project-iphone.campaign-grid-featured .campaign-gallery,.project-nike-running-shoe.campaign-grid-featured .campaign-gallery{grid-auto-rows:auto}
+ .project-iphone.campaign-grid-featured .campaign-photo-lead,.project-nike-running-shoe.campaign-grid-featured .campaign-photo-lead{aspect-ratio:3/2}
  .project-nike-running-shoe.campaign-grid-featured .campaign-paired-row:last-child .campaign-photo-medium{grid-column:span 1}
 }
 
-/* Four equally featured campaigns fill the opening frame. */
-.homepage-lead-campaigns{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:calc(100svh - 170px);min-height:440px}
-.homepage-lead-campaigns>.homepage-campaign:nth-child(n){grid-column:auto;grid-row:auto;min-height:0}
-.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(24px,3vw,46px)}
-.homepage-more-campaigns{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:900px){
- .homepage-lead-campaigns{height:calc(100svh - 150px);min-height:500px;gap:10px}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-stage{height:100%;aspect-ratio:auto!important}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:first-child .homepage-campaign-stage{aspect-ratio:auto!important}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:14px}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(19px,3.8vw,32px);line-height:1.05}
- .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:11px}
- .homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:10px}
- .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-/* Give the photographs more presence and keep the campaign labels quiet. */
-.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-image{object-fit:cover!important;object-position:center 55%}
+/* Homepage test: a large Nike lead, then watch, iPhone and the compact index. */
+.homepage-lead-campaigns,.homepage-more-campaigns{width:calc(100% - 32px);margin-inline:auto;display:grid;gap:20px}
+.homepage-lead-campaigns{grid-template-columns:repeat(12,minmax(0,1fr));height:auto;min-height:0;margin-bottom:32px;row-gap:28px}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(n){grid-column:1/-1;grid-row:auto;min-height:0;height:auto}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(1){aspect-ratio:16/9}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(2){grid-column:1/span 9;aspect-ratio:3/2}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(3){grid-column:5/span 8;aspect-ratio:16/9}
+.homepage-more-campaigns{grid-template-columns:repeat(3,minmax(0,1fr));height:auto;min-height:0}
+.homepage-work-grid .homepage-more-campaigns>.homepage-campaign:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:4/3;height:auto}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-stage{position:relative;display:block;height:100%;min-height:0!important;max-height:none;aspect-ratio:auto!important;overflow:hidden}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-image{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover!important;object-position:center;transform:none!important;animation:none}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-info{position:absolute;z-index:3;left:22px;right:22px;top:auto;bottom:20px;width:auto;padding:0;transform:none}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-stage::after{display:block;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 38%)}
 .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:nth-child(n) .homepage-campaign-info h3{font-size:clamp(18px,1.6vw,25px);line-height:1.1;margin:0 0 6px}
-.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:20px;right:20px;bottom:18px}
 .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:12px;line-height:1.35}
-.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:10px;line-height:1.35}
-.homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(15px,1.2vw,19px)}
+.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns) .homepage-campaign-kicker,.homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns) .homepage-campaign-link{display:none}
+.homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:clamp(15px,1.2vw,19px);line-height:1.1;margin:0 0 6px}
 .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:11px}
-@media(max-width:600px){
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-image{object-fit:contain!important;transform:scale(1.6)!important;transform-origin:center 42%}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:nth-child(n) .homepage-campaign-info h3{font-size:15px;line-height:1.15}
- .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:10px;right:10px;bottom:12px}
+.homepage-work-grid .homepage-more-campaigns .homepage-collaboration-credit{font-size:10px;margin-top:7px}
+@media(max-width:700px){
+ .homepage-lead-campaigns,.homepage-more-campaigns{width:calc(100% - 24px);gap:14px}
+ .homepage-lead-campaigns>.homepage-campaign:nth-child(2){grid-column:1/span 11}
+ .homepage-lead-campaigns>.homepage-campaign:nth-child(3){grid-column:3/span 10}
+ .homepage-work-grid .homepage-lead-campaigns>.homepage-campaign:nth-child(n) .homepage-campaign-info h3{font-size:16px}
+ .homepage-work-grid :is(.homepage-lead-campaigns,.homepage-more-campaigns)>.homepage-campaign .homepage-campaign-info{left:12px;right:12px;bottom:12px}
  .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-product{font-size:10px}
- .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-kicker,.homepage-work-grid .homepage-lead-campaigns .homepage-collaboration-credit{font-size:9px}
+ .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .homepage-work-grid .homepage-more-campaigns>.homepage-campaign:first-child{grid-column:1/-1;aspect-ratio:16/9}
  .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:14px}
  .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:10px}
 }
