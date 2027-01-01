@@ -1744,3 +1744,18 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .homepage-work-grid .homepage-more-campaigns>.homepage-campaign .homepage-campaign-info h3{font-size:14px}
  .homepage-work-grid .homepage-more-campaigns .homepage-campaign-product{font-size:10px}
 }
+
+/* Van Heusen photography campaign; no placements yet. */
+.project-van-heusen-watch.campaign-grid-featured .campaign-photo-wide{grid-column:1/-1}
+.project-van-heusen-watch.campaign-grid-featured .campaign-gallery{grid-auto-rows:min(32vw,52svh)}
+@media(max-width:700px){
+ .project-van-heusen-watch.campaign-grid-featured .campaign-gallery{grid-auto-rows:auto}
+ .project-van-heusen-watch.campaign-grid-featured .campaign-photo-wide{aspect-ratio:16/9}
+}
+
+/* Draft homepage: Van Heusen shot 04 leads; four smaller campaigns share the index row. */
+.homepage-more-campaigns{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){
+ .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .homepage-work-grid .homepage-more-campaigns>.homepage-campaign:first-child{grid-column:auto;aspect-ratio:4/3}
+}

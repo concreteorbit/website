@@ -343,7 +343,44 @@ const nikeImages: PortfolioImage[] = [
   }
 ];
 
+const vanHeusenImages: PortfolioImage[] = [
+  {
+    "src": "/images/projects/van-heusen-watch-hero-01-full.jpg",
+    "srcSet": "/images/projects/van-heusen-watch-hero-01-1200.webp 1200w, /images/projects/van-heusen-watch-hero-01-2560.webp 2560w, /images/projects/van-heusen-watch-hero-01-full.jpg 6320w",
+    "width": 6320,
+    "height": 3555,
+    "alt": "Van Heusen watch hero with a dark dial, warm gold-tone case and brown leather band against black."
+  },
+  {
+    "src": "/images/projects/van-heusen-watch-alternate-hero-02-full.jpg",
+    "srcSet": "/images/projects/van-heusen-watch-alternate-hero-02-1200.webp 1200w, /images/projects/van-heusen-watch-alternate-hero-02-2560.webp 2560w, /images/projects/van-heusen-watch-alternate-hero-02-full.jpg 6752w",
+    "width": 6752,
+    "height": 3798,
+    "alt": "Alternate hero of the Van Heusen watch and curved brown leather band in warm directional light."
+  },
+  {
+    "src": "/images/projects/van-heusen-watch-alternate-macro-03-full.jpg",
+    "srcSet": "/images/projects/van-heusen-watch-alternate-macro-03-1200.webp 1200w, /images/projects/van-heusen-watch-alternate-macro-03-2560.webp 2560w, /images/projects/van-heusen-watch-alternate-macro-03-full.jpg 5884w",
+    "width": 5884,
+    "height": 3310,
+    "alt": "Close-up of the Van Heusen wordmark, hour markers, subdials and polished case."
+  },
+  {
+    "src": "/images/projects/van-heusen-watch-macro-04-full.jpg",
+    "srcSet": "/images/projects/van-heusen-watch-macro-04-1200.webp 1200w, /images/projects/van-heusen-watch-macro-04-2560.webp 2560w, /images/projects/van-heusen-watch-macro-04-full.jpg 5632w",
+    "width": 5632,
+    "height": 3168,
+    "alt": "Macro of the Van Heusen watch dial, hands and warm metallic hour markers."
+  }
+];
+
 export const projects: Project[] = [
+  {
+    slug: 'van-heusen-watch', name: 'VAN HEUSEN', brand: 'Watch', tone: 'slate', socialHandle: '',
+    services: ['Creative Direction', 'Photography', 'Image Finishing'],
+    deliverables: 'Hero · Alternate hero · Alternate macro · Macro',
+    cover: vanHeusenImages[0], gallery: vanHeusenImages,
+  },
   {
     slug: 'nike-running-shoe', name: 'NIKE', brand: 'Running Shoe', tone: 'slate', socialHandle: '',
     services: ['Creative Direction', 'Photography', 'Image Finishing'],

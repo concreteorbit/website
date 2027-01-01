@@ -205,6 +205,9 @@ function CampaignApplications({ project }: { project: Project }) {
 }
 
 function photoTypeLabel(src: string) {
+  if (src.includes('van-heusen-watch-alternate-hero-02')) return 'ALTERNATE HERO';
+  if (src.includes('van-heusen-watch-alternate-macro-03')) return 'ALTERNATE MACRO';
+  if (src.includes('van-heusen-watch-macro-04')) return 'MACRO';
   if (src.includes('nike-running-shoe-extreme-macro-heel-04')) return 'EXTREME HEEL MACRO';
   if (src.includes('nike-running-shoe-heel-macro-05')) return 'HEEL MACRO';
   if (src.includes('nike-running-shoe-macro-02')) return 'MACRO';
@@ -257,12 +260,12 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 }
 
 function ProjectPage({ project }: { project: Project }) {
-  const hasStory = ['nike-running-shoe', 'iphone', 'grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
+  const hasStory = ['van-heusen-watch', 'nike-running-shoe', 'iphone', 'grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
   const showcaseImages = campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);
   return <>
-  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47', 'iphone', 'nike-running-shoe'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
+  <section className={`project-detail section-pad curated-project compact-project project-${project.slug}${['van-heusen-watch', 'grandpa-coles-coin-watch', 'mt-angel-joint-solution', 'kinu-m47', 'iphone', 'nike-running-shoe'].includes(project.slug) ? ' campaign-grid-featured' : ''}`}>
     <a className="back-link" href="/#work"><Arrow direction="left"/> PROJECT INDEX</a>
     <div className="detail-heading"><h1>{project.name}</h1><p>{project.brand}</p></div>
     {project.collaboration ? <div className="project-collaboration">

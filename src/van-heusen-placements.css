@@ -1,0 +1,7 @@
+.vh-concept .ma-wordmark{font-family:'Jost','Century Gothic',Arial,sans-serif;letter-spacing:.13em;font-weight:400}
+.vh-concept .ma-wordmark>span{letter-spacing:.4em}
+.vh-concept .ma-product-main-photo,.vh-concept .ma-product-thumbnails img{aspect-ratio:16/9}
+.vh-concept .ma-product-thumbnails{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vh-concept .ma-ig-art img{object-position:54% center}
+.vh-concept .ma-sidebar-photo{object-position:54% center}
+@container(max-width:560px){.vh-concept .ma-product-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}
