@@ -275,7 +275,7 @@ function ProjectPage({ project }: { project: Project }) {
       {project.collaboration.discountNote ? <p className="project-collaboration-discount">{project.collaboration.discountNote}</p> : null}
     </div> : null}
     {showcaseImages.length ? <><div className="campaign-gallery" aria-label={`${project.name} campaign photographs`}>
-      {isVanHeusen ? showcaseImages.map((image, index) => <CampaignPhoto image={image} index={index + 1} size={index === 0 ? 'lead' : 'medium'} wide={index === 3} displayWidth={['(max-width:700px) 98vw, 65vw', '(max-width:700px) 47vw, 33vw', '(max-width:700px) 47vw, 33vw', '98vw'][index]} key={image.src}/>) : <>
+      {isVanHeusen ? showcaseImages.map((image, index) => <CampaignPhoto image={image} index={index + 1} size={index === 0 ? 'lead' : 'medium'} displayWidth="50vw" key={image.src}/>) : <>
         {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead"/> : null}
         <div className="campaign-paired-grid">{rows.map((row) => <div className={`campaign-paired-row${row.length === 1 ? ' campaign-paired-row-single' : ''}`} style={{ '--campaign-pair-left': `${row[0].width / row[0].height}fr`, '--campaign-pair-right': row[1] ? `${row[1].width / row[1].height}fr` : '1fr' } as React.CSSProperties} key={row[0].src}>{row.map((image) => <CampaignPhoto image={image} index={showcaseImages.indexOf(image) + 1} size="medium" wide={row.length === 1} key={image.src}/>)}</div>)}</div>
       </>}
