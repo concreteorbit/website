@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { projects } from './projectData';
 import type { PortfolioImage, Project } from './projectData';
@@ -249,16 +249,41 @@ function photoTypeLabel(src: string) {
   return 'CAMPAIGN IMAGE';
 }
 
-function CampaignPhoto({ image, index, size, wide = false, displayWidth }: { image: PortfolioImage; index: number; size: 'lead' | 'medium'; wide?: boolean; displayWidth?: string }) {
+function CampaignPhoto({ image, index, size, wide = false, displayWidth, onOpen }: { image: PortfolioImage; index: number; size: 'lead' | 'medium'; wide?: boolean; displayWidth?: string; onOpen?: (image: PortfolioImage) => void }) {
   const sizes = displayWidth ?? (size === 'lead' || wide ? '98vw' : '(max-width: 700px) 47vw, 49vw');
   return <figure className={`campaign-photo campaign-photo-${size}${wide ? ' campaign-photo-wide' : ''}`}>
-    <ImageFrame image={image} label={image.alt} priority={size === 'lead'} sizes={sizes}/>
+    {onOpen ? <button type="button" className="campaign-photo-open" onClick={() => onOpen(image)} aria-label={`View photo ${String(index).padStart(2, '0')} full screen`} aria-haspopup="dialog">
+      <ImageFrame image={image} label={image.alt} priority={size === 'lead'} sizes={sizes}/>
+      <span className="campaign-photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+    </button> : <ImageFrame image={image} label={image.alt} priority={size === 'lead'} sizes={sizes}/>}
     <span className="campaign-photo-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>
     <figcaption className="campaign-photo-accessible-caption">{String(index).padStart(2, '0')} / {photoTypeLabel(image.src)}</figcaption>
   </figure>;
 }
 
+function CampaignLightbox({ image, onClose }: { image: PortfolioImage | null; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!image || !dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (dialog.open) dialog.close();
+    };
+  }, [image]);
+  return <dialog ref={dialogRef} className="campaign-lightbox" aria-label="Full-screen campaign photograph" onCancel={event => { event.preventDefault(); onClose(); }} onClose={onClose} onKeyDown={event => { if (event.key === 'Tab') { event.preventDefault(); dialogRef.current?.querySelector('button')?.focus(); } }} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+    <button type="button" className="campaign-lightbox-close" onClick={onClose} aria-label="Close full-screen photo" autoFocus><span aria-hidden="true">×</span><span>Close</span></button>
+    {image ? <img className="campaign-lightbox-image" src={image.src} width={image.width} height={image.height} alt={image.alt} decoding="async"/> : null}
+  </dialog>;
+}
+
 function ProjectPage({ project }: { project: Project }) {
+  const [expandedImage, setExpandedImage] = useState<PortfolioImage | null>(null);
+  const canExpandPhotos = ['van-heusen-watch', 'nike-running-shoe', 'iphone'].includes(project.slug);
+  const openPhoto = canExpandPhotos ? setExpandedImage : undefined;
   const hasStory = ['van-heusen-watch', 'nike-running-shoe', 'iphone', 'grandpa-coles-coin-watch', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
   const isVanHeusen = project.slug === 'van-heusen-watch';
   const showcaseImages = isVanHeusen ? [project.gallery[0], project.gallery[2], project.gallery[3], project.gallery[1]] : campaignShowcaseImages(project);
@@ -275,9 +300,9 @@ function ProjectPage({ project }: { project: Project }) {
       {project.collaboration.discountNote ? <p className="project-collaboration-discount">{project.collaboration.discountNote}</p> : null}
     </div> : null}
     {showcaseImages.length ? <><div className="campaign-gallery" aria-label={`${project.name} campaign photographs`}>
-      {isVanHeusen ? showcaseImages.map((image, index) => <CampaignPhoto image={image} index={index + 1} size={index === 0 ? 'lead' : 'medium'} displayWidth="50vw" key={image.src}/>) : <>
-        {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead"/> : null}
-        <div className="campaign-paired-grid">{rows.map((row) => <div className={`campaign-paired-row${row.length === 1 ? ' campaign-paired-row-single' : ''}`} style={{ '--campaign-pair-left': `${row[0].width / row[0].height}fr`, '--campaign-pair-right': row[1] ? `${row[1].width / row[1].height}fr` : '1fr' } as React.CSSProperties} key={row[0].src}>{row.map((image) => <CampaignPhoto image={image} index={showcaseImages.indexOf(image) + 1} size="medium" wide={row.length === 1} key={image.src}/>)}</div>)}</div>
+      {isVanHeusen ? showcaseImages.map((image, index) => <CampaignPhoto image={image} index={index + 1} size={index === 0 ? 'lead' : 'medium'} displayWidth="50vw" onOpen={openPhoto} key={image.src}/>) : <>
+        {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead" onOpen={openPhoto}/> : null}
+        <div className="campaign-paired-grid">{rows.map((row) => <div className={`campaign-paired-row${row.length === 1 ? ' campaign-paired-row-single' : ''}`} style={{ '--campaign-pair-left': `${row[0].width / row[0].height}fr`, '--campaign-pair-right': row[1] ? `${row[1].width / row[1].height}fr` : '1fr' } as React.CSSProperties} key={row[0].src}>{row.map((image) => <CampaignPhoto image={image} index={showcaseImages.indexOf(image) + 1} size="medium" wide={row.length === 1} onOpen={openPhoto} key={image.src}/>)}</div>)}</div>
       </>}
     </div>
     <div className="campaign-credits">
@@ -287,6 +312,7 @@ function ProjectPage({ project }: { project: Project }) {
     </> : <CampaignPending/>}
     {hasStory ? <CampaignStory project={project}/> : null}
   </section>
+  {canExpandPhotos ? <CampaignLightbox image={expandedImage} onClose={() => setExpandedImage(null)}/> : null}
   <Contact/>
 
   </>;
