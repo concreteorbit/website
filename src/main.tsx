@@ -40,7 +40,7 @@ function HomepageCampaign({ selection, index }: { selection: (typeof selectedWor
   const project = selection.project;
   return <article className={`homepage-campaign homepage-campaign-${selection.slug} homepage-campaign-full homepage-campaign-${selection.size}`}>
     <a className="homepage-campaign-stage" href={`/work/${selection.slug}`} aria-label={`View ${selection.title} ${selection.subtitle} campaign`} style={{ '--campaign-ratio': `${image.width} / ${image.height}` } as React.CSSProperties}>
-      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={index < 3 ? '(max-width: 700px) calc(100vw - 24px), 98vw' : '(max-width: 600px) calc(100vw - 24px), 32vw'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
+      <img className="homepage-campaign-image" src={image.src} srcSet={image.srcSet} sizes={index < 3 ? `(max-aspect-ratio: ${image.width}/${image.height}) ${(image.width / image.height * 100).toFixed(3)}svh, 100vw` : '(max-width: 600px) calc(100vw - 24px), 32vw'} width={image.width} height={image.height} alt={image.alt} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" key={image.src}/>
       <div className="homepage-campaign-info">
         {selection.slug !== 'kinu-m47' ? <span className="homepage-campaign-kicker">{project.collaboration ? project.collaboration.label : <>CAMPAIGN / {String(index + 1).padStart(2, '0')}</>}</span> : null}
         <h3>{selection.title}</h3>

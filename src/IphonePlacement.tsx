@@ -10,7 +10,7 @@ const shotNames: Record<number, string> = { 0: 'Shot 01 / Hero', 1: 'Shot 02 / W
 
 function Photo({ index, className = '' }: { index: number; className?: string }) {
   const image = photographs[index];
-  return <img className={className} src={image.src} srcSet={image.srcSet} sizes="(max-width:700px) 90vw, 700px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async"/>;
+  return <img key={image.src} className={className} src={image.src} srcSet={image.srcSet} sizes="(max-width:700px) 90vw, 700px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async"/>;
 }
 
 function Icon({ name }: { name: 'heart' | 'comment' | 'send' | 'save' | 'home' | 'search' | 'plus' | 'reels' | 'bag' }) {

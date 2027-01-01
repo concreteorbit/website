@@ -10,7 +10,7 @@ const photoNames = ['Hero 01', 'Alternate hero', 'Alternate macro', 'Macro'];
 
 function Photo({ index, className = '' }: { index: number; className?: string }) {
   const image = photographs[index];
-  return <img className={className} src={image.src} srcSet={image.srcSet} sizes="(max-width: 700px) 90vw, 900px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async"/>;
+  return <img className={className} src={image.src} srcSet={image.srcSet} sizes={className.includes('ma-sidebar-photo') ? '(max-width: 700px) 160vw, 1600px' : '(max-width: 700px) 90vw, 900px'} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async"/>;
 }
 
 function Icon({ name }: { name: 'heart' | 'comment' | 'send' | 'save' | 'home' | 'search' | 'plus' | 'reels' | 'bag' }) {

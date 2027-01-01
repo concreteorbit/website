@@ -263,7 +263,6 @@ const coinWatchImages: PortfolioImage[] = [
 const iphoneImages: PortfolioImage[] = [
   {
     "src": "/images/projects/iphone-hero-01-full.jpg",
-    "srcSet": "/images/projects/iphone-hero-01-1200.webp 1200w, /images/projects/iphone-hero-01-full.jpg 6000w",
     "width": 6000,
     "height": 4000,
     "alt": "Rear hero of a blue iPhone in cool directional light against black."

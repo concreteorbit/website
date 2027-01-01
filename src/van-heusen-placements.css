@@ -5,3 +5,7 @@
 .vh-concept .ma-ig-art img{object-position:54% center}
 .vh-concept .ma-sidebar-photo{object-position:54% center}
 @container(max-width:560px){.vh-concept .ma-product-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Portrait photograph fills the sidebar creative, close to a 9:16 crop. */
+.vh-concept .ma-sidebar-ad{height:132cqw}
+.vh-concept .ma-sidebar-photo{top:28cqw;width:100%;height:auto;aspect-ratio:4/7;object-fit:cover;object-position:52% center}
