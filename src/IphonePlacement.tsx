@@ -8,8 +8,11 @@ const photographs = projects.find(project => project.slug === 'iphone')!.gallery
 const productShots = [0, 3, 2, 1];
 const shotNames: Record<number, string> = { 0: 'Shot 01 / Hero', 1: 'Shot 02 / Wide hero', 2: 'Shot 03 / Macro', 3: 'Shot 04 / Angled detail' };
 
-function Photo({ index, className = '' }: { index: number; className?: string }) {
-  const image = photographs[index];
+function Photo({ index, className = '', adFinish = false }: { index: number; className?: string; adFinish?: boolean }) {
+  const original = photographs[index];
+  const image = adFinish && index === 0
+    ? { ...original, src: '/images/projects/iphone-hero-01-ad-finish.webp', srcSet: undefined, width: 3000, height: 2000 }
+    : original;
   return <img key={image.src} className={className} src={image.src} srcSet={image.srcSet} sizes="(max-width:700px) 90vw, 700px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async"/>;
 }
 
@@ -39,7 +42,7 @@ function InstagramConcept() {
       <div className="ma-phone-notch"/><div className="ma-ig-status"><span>9:41</span><span aria-hidden="true">▴▴▴ &nbsp; ▰</span></div>
       <div className="ma-ig-app"><span>Instagram</span><Icon name="heart"/><Icon name="send"/></div>
       <div className="ma-ig-account"><span className="ma-ig-avatar">iP</span><div><b>Apple</b><small>Sponsored</small></div><span className="ma-ig-more">•••</span></div>
-      <div className="ma-ig-art" data-shot={selected + 1}><Photo index={selected}/>{selected === 0 ? <span>iPhone.<br/>A closer look.</span> : null}</div>
+      <div className="ma-ig-art" data-shot={selected + 1}><Photo index={selected} adFinish/>{selected === 0 ? <span>iPhone.<br/>A closer look.</span> : null}</div>
       <div className="ma-ig-shop"><span>Learn more</span><span>›</span></div>
       <div className="ma-ig-actions"><Icon name="heart"/><Icon name="comment"/><Icon name="send"/><Icon name="save"/></div>
       <div className="ma-ig-caption"><p><b>Apple</b> A closer look at iPhone.<br/>Light. Form. Every detail.</p><span>Explore iPhone.</span></div>
@@ -62,7 +65,7 @@ function ProductConcept() {
 }
 
 function SidebarConcept() {
-  return <div className="ma-concept ip-concept ma-sidebar" aria-label="iPhone sidebar ad concept"><div className="ma-sidebar-stage"><div className="ma-sidebar-ad"><div className="ma-sidebar-copy"><Wordmark/><h4>A closer<br/>look.</h4><p>Every detail. In focus.</p></div><Photo index={0} className="ma-sidebar-photo"/><div className="ma-sidebar-action"><span>Explore iPhone <span>→</span></span><small>A new perspective.</small></div></div></div><p className="ma-concept-credit">CONCRETE ORBIT — DISPLAY AD CONCEPT</p></div>;
+  return <div className="ma-concept ip-concept ma-sidebar" aria-label="iPhone sidebar ad concept"><div className="ma-sidebar-stage"><div className="ma-sidebar-ad"><div className="ma-sidebar-copy"><Wordmark/><h4>A closer<br/>look.</h4><p>Every detail. In focus.</p></div><Photo index={0} className="ma-sidebar-photo" adFinish/><div className="ma-sidebar-action"><span>Explore iPhone <span>→</span></span><small>A new perspective.</small></div></div></div><p className="ma-concept-credit">CONCRETE ORBIT — DISPLAY AD CONCEPT</p></div>;
 }
 
 export default function IphonePlacement({ format }: { format: IphoneFormat }) {
