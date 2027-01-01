@@ -1759,3 +1759,12 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
  .homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}
  .homepage-work-grid .homepage-more-campaigns>.homepage-campaign:first-child{grid-column:auto;aspect-ratio:4/3}
 }
+
+/* Full-screen hero campaigns: Nike, iPhone and Van Heusen. */
+.homepage-lead-campaigns{display:flex;flex-direction:column;width:100%;gap:0;margin:0 0 32px}
+.homepage-lead-campaigns>.homepage-campaign:nth-child(n){flex:none;width:100%;height:100svh;min-height:0;aspect-ratio:auto;grid-column:auto}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-stage{width:100%;height:100%;max-height:none;aspect-ratio:auto!important}
+.homepage-work-grid .homepage-lead-campaigns>.homepage-campaign .homepage-campaign-info{left:clamp(22px,4vw,64px);right:clamp(22px,4vw,64px);bottom:clamp(28px,5svh,64px)}
+.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-nike-running-shoe .homepage-campaign-image{object-position:60% center}
+.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-iphone .homepage-campaign-image{object-position:55% center}
+.homepage-work-grid .homepage-lead-campaigns .homepage-campaign-van-heusen-watch .homepage-campaign-image{object-position:54% center}
