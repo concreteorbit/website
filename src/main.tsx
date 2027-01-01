@@ -249,8 +249,8 @@ function photoTypeLabel(src: string) {
   return 'CAMPAIGN IMAGE';
 }
 
-function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioImage; index: number; size: 'lead' | 'medium'; wide?: boolean }) {
-  const sizes = size === 'lead' || wide ? '98vw' : '(max-width: 700px) 47vw, 49vw';
+function CampaignPhoto({ image, index, size, wide = false, displayWidth }: { image: PortfolioImage; index: number; size: 'lead' | 'medium'; wide?: boolean; displayWidth?: string }) {
+  const sizes = displayWidth ?? (size === 'lead' || wide ? '98vw' : '(max-width: 700px) 47vw, 49vw');
   return <figure className={`campaign-photo campaign-photo-${size}${wide ? ' campaign-photo-wide' : ''}`}>
     <ImageFrame image={image} label={image.alt} priority={size === 'lead'} sizes={sizes}/>
     <span className="campaign-photo-number" aria-hidden="true">{String(index).padStart(2, '0')}</span>
@@ -260,7 +260,8 @@ function CampaignPhoto({ image, index, size, wide = false }: { image: PortfolioI
 
 function ProjectPage({ project }: { project: Project }) {
   const hasStory = ['van-heusen-watch', 'nike-running-shoe', 'iphone', 'grandpa-coles-coin-watch', 'trace-magnesium-glycinate', 'seed-pm02-sleep-restore', 'neuro-sleep-recharge', 'hoka-ora-recovery-slides', 'hermes-bracelet', 'imarais-rise', 'kinu-m47'].includes(project.slug);
-  const showcaseImages = campaignShowcaseImages(project);
+  const isVanHeusen = project.slug === 'van-heusen-watch';
+  const showcaseImages = isVanHeusen ? [project.gallery[0], project.gallery[2], project.gallery[3], project.gallery[1]] : campaignShowcaseImages(project);
   const leadImage = showcaseImages[0];
   const rows = campaignImageRows(showcaseImages);
   return <>
@@ -274,8 +275,10 @@ function ProjectPage({ project }: { project: Project }) {
       {project.collaboration.discountNote ? <p className="project-collaboration-discount">{project.collaboration.discountNote}</p> : null}
     </div> : null}
     {showcaseImages.length ? <><div className="campaign-gallery" aria-label={`${project.name} campaign photographs`}>
-      {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead"/> : null}
-      <div className="campaign-paired-grid">{rows.map((row) => <div className={`campaign-paired-row${row.length === 1 ? ' campaign-paired-row-single' : ''}`} style={{ '--campaign-pair-left': `${row[0].width / row[0].height}fr`, '--campaign-pair-right': row[1] ? `${row[1].width / row[1].height}fr` : '1fr' } as React.CSSProperties} key={row[0].src}>{row.map((image) => <CampaignPhoto image={image} index={showcaseImages.indexOf(image) + 1} size="medium" wide={row.length === 1} key={image.src}/>)}</div>)}</div>
+      {isVanHeusen ? showcaseImages.map((image, index) => <CampaignPhoto image={image} index={index + 1} size={index === 0 ? 'lead' : 'medium'} wide={index === 3} displayWidth={['(max-width:700px) 98vw, 65vw', '(max-width:700px) 47vw, 33vw', '(max-width:700px) 47vw, 33vw', '98vw'][index]} key={image.src}/>) : <>
+        {leadImage ? <CampaignPhoto image={leadImage} index={1} size="lead"/> : null}
+        <div className="campaign-paired-grid">{rows.map((row) => <div className={`campaign-paired-row${row.length === 1 ? ' campaign-paired-row-single' : ''}`} style={{ '--campaign-pair-left': `${row[0].width / row[0].height}fr`, '--campaign-pair-right': row[1] ? `${row[1].width / row[1].height}fr` : '1fr' } as React.CSSProperties} key={row[0].src}>{row.map((image) => <CampaignPhoto image={image} index={showcaseImages.indexOf(image) + 1} size="medium" wide={row.length === 1} key={image.src}/>)}</div>)}</div>
+      </>}
     </div>
     <div className="campaign-credits">
       <p className="campaign-credit">Shot by Simon Jackson / Concrete Orbit</p>

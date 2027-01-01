@@ -1747,10 +1747,11 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 
 /* Van Heusen photography campaign; no placements yet. */
 .project-van-heusen-watch.campaign-grid-featured .campaign-photo-wide{grid-column:1/-1}
-.project-van-heusen-watch.campaign-grid-featured .campaign-gallery{grid-auto-rows:min(32vw,52svh)}
+.project-van-heusen-watch.campaign-grid-featured .campaign-gallery{--campaign-hero-height:min(38vw,74svh);grid-template-rows:repeat(2,minmax(0,calc((var(--campaign-hero-height) - var(--campaign-grid-gap))/2))) auto;grid-auto-rows:auto}
+.project-van-heusen-watch.campaign-grid-featured .campaign-photo-wide{grid-row:3;height:auto;aspect-ratio:16/9;margin-top:clamp(14px,2vw,32px)}
 @media(max-width:700px){
- .project-van-heusen-watch.campaign-grid-featured .campaign-gallery{grid-auto-rows:auto}
- .project-van-heusen-watch.campaign-grid-featured .campaign-photo-wide{aspect-ratio:16/9}
+ .project-van-heusen-watch.campaign-grid-featured .campaign-gallery{grid-template-rows:auto;grid-auto-rows:auto}
+ .project-van-heusen-watch.campaign-grid-featured .campaign-photo-wide{grid-row:auto;aspect-ratio:16/9;margin-top:8px}
 }
 
 /* Draft homepage: Van Heusen shot 04 leads; four smaller campaigns share the index row. */
