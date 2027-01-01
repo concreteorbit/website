@@ -233,27 +233,6 @@ const kinuCorrectedDial: PortfolioImage = {
     "alt": "Overhead slight macro of the KINU adjustment dial and brushed steel detail."
   };
 
-const mtAngelImages: PortfolioImage[] = [
-  {
-    "src": "/images/projects/mt-angel-joint-solution-original-v2-hero-full.jpg",
-    "width": 4505,
-    "height": 2534,
-    "alt": "Mt. Angel Joint Solution bottle in cool directional light against black."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-solution-original-v2-slight-macro-full.jpg",
-    "width": 3338,
-    "height": 1878,
-    "alt": "Close view of the Mt. Angel cap, reflective glass and upper label."
-  },
-  {
-    "src": "/images/projects/mt-angel-joint-solution-original-v2-bottom-macro-full.jpg",
-    "width": 2048,
-    "height": 1152,
-    "alt": "Macro of the Joint Solution label, printed texture and ingredient lettering."
-  }
-];
-
 const coinWatchImages: PortfolioImage[] = [
   { src: '/images/projects/coin-watch-hero-01-full.webp', width: 6000, height: 4000, alt: 'Morgan dollar coin watch and metal bracelet in warm directional light against black.' },
   { src: '/images/projects/coin-watch-slight-macro-02-full.jpg', width: 5232, height: 3488, alt: 'Close-up of the sculpted coin dial and dark hands on the Morgan dollar watch.' },
@@ -397,18 +376,7 @@ export const projects: Project[] = [
     tone: 'slate', socialHandle: '', services: ['Creative Direction', 'Photography', 'Image Finishing'],
     deliverables: 'Hero 01 · Slight macro · Alternate hero', cover: coinWatchImages[0], gallery: coinWatchImages,
   },
-  {
-    slug: 'mt-angel-joint-solution',
-    name: 'MT ANGEL',
-    brand: 'Joint Solution',
-    tone: 'slate',
-    socialHandle: '',
-    services: ['Creative Direction', 'Photography', 'Image Finishing'],
-    deliverables: 'Hero · Slight macro · Macro',
-    cover: mtAngelImages[0],
-    gallery: mtAngelImages,
-  },
-  {
+{
     slug: 'kinu-m47',
     name: 'KINU M47',
     brand: 'Hand Grinder',

@@ -1,7 +1,6 @@
 import type { PortfolioImage, Project } from './projectData';
 
 export function campaignShowcaseImages(project: Project): PortfolioImage[] {
-  if (project.slug === 'mt-angel-joint-solution') return project.gallery;
   const images = project.gallery.filter(image => !/(?:hero-copy|copy-space|copyspace)/i.test(image.src));
   if (project.slug === 'trace-magnesium-glycinate' || project.slug === 'xbox-elite-controller') {
     const [signature, slight, macro, hero] = images;

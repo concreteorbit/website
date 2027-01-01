@@ -1768,3 +1768,7 @@ footer{background:var(--lab-panel);border-top:1px solid var(--lab-line)}
 .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-nike-running-shoe .homepage-campaign-image{object-position:60% center}
 .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-iphone .homepage-campaign-image{object-position:55% center}
 .homepage-work-grid .homepage-lead-campaigns .homepage-campaign-van-heusen-watch .homepage-campaign-image{object-position:54% center}
+
+/* Three remaining campaigns keep a balanced compact row. */
+.homepage-more-campaigns{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.homepage-more-campaigns{grid-template-columns:repeat(2,minmax(0,1fr))}.homepage-work-grid .homepage-more-campaigns>.homepage-campaign:first-child{grid-column:1/-1;aspect-ratio:16/9}}

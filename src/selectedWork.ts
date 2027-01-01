@@ -18,7 +18,6 @@ const homepageSelections: HomepageSelection[] = [
   { slug: 'kinu-m47', title: 'KINU M47', subtitle: 'Hand Grinder', size: 'feature', alt: 'Extreme macro of the printed KINU wordmark and emblem on brushed steel.', imageIndex: 1, stateLabel: 'LOGO MACRO' },
   { slug: 'iphone', title: 'iPHONE', subtitle: 'Apple', size: 'feature', alt: 'Wide rear hero of the blue iPhone with generous black space.', imageIndex: 1, stateLabel: 'WIDE HERO 02' },
   { slug: 'trace-magnesium-glycinate', title: 'TRACE MINERALS', subtitle: 'Magnesium Glycinate', size: 'feature', alt: 'Extreme macro of the Trace Magnesium Glycinate label and ribbed cap in electric blue light.', imageIndex: 0, stateLabel: 'EXTREME MACRO' },
-  { slug: 'mt-angel-joint-solution', title: 'MT ANGEL', subtitle: 'Joint Solution', size: 'feature', alt: 'Mt. Angel Joint Solution bottle in cool directional light against black.', stateLabel: 'HERO' },
   { slug: 'grandpa-coles-coin-watch', title: 'MORGAN DOLLAR WATCH', subtitle: 'Coin Watch', size: 'feature', alt: 'Morgan dollar coin watch in warm directional light against black.', stateLabel: 'HERO 01' },
 ];
 
